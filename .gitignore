@@ -27,3 +27,9 @@ Homestead.yaml
 Thumbs.db
 AGENTS.md
 CLAUDE.md
+/.claude/
+/.kiro/
+.mcp.json
+boost.json
+/docs/
+judgement.md
