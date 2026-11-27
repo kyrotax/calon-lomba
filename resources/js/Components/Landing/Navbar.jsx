@@ -40,12 +40,12 @@ export default function Navbar() {
                 </div>
 
                 <div className="flex items-center gap-2.5 sm:gap-3">
-                    <Link
+                    <a
                         href="/login"
                         className="px-5 sm:px-7 lg:px-9 xl:px-11 py-2.5 lg:py-3 xl:py-3.5 text-xs lg:text-sm xl:text-base font-extrabold uppercase tracking-[0.18em] text-calo-lime border-2 border-calo-lime bg-calo-purpleDark hover:bg-calo-lime hover:text-calo-purple transition-colors rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                         MASUK
-                    </Link>
+                    </a>
 
                     <button
                         type="button"

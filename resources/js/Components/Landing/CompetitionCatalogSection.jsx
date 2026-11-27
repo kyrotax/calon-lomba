@@ -39,7 +39,7 @@ export default function CompetitionCatalogSection() {
                     >
                         <div>
                             {/* Poster Preview Image */}
-                            <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-calo-lime bg-calo-purple mb-5">
+                            <div className="relative w-full max-h-72 sm:max-h-80 lg:aspect-[4/5] lg:max-h-none rounded-2xl overflow-hidden border-2 border-calo-lime bg-calo-purple mb-5">
                                 <img
                                     src={c.poster}
                                     alt={`Poster ${c.title}`}
