@@ -17,6 +17,10 @@ class Competition extends Model
         'category',
         'description',
         'registration_url',
+        'poster_path',
+        'min_team_size',
+        'max_team_size',
+        'requires_advisor',
         'start_at',
         'deadline_at',
         'status',
@@ -30,6 +34,9 @@ class Competition extends Model
             'start_at' => 'datetime',
             'deadline_at' => 'datetime',
             'removed_at' => 'datetime',
+            'min_team_size' => 'integer',
+            'max_team_size' => 'integer',
+            'requires_advisor' => 'boolean',
         ];
     }
 

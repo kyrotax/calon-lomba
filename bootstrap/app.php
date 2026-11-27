@@ -18,6 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         $middleware->alias([
             'role' => \App\Http\Middleware\EnsureUserHasRole::class,
+            'vendor.otp' => \App\Http\Middleware\EnsureVendorOtpVerified::class,
+            'vendor.profile' => \App\Http\Middleware\EnsureVendorProfileComplete::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -155,14 +155,17 @@ export default function Dashboard({ statistik, lombaTerbaru = [] }) {
                                 <th className="px-5 py-3">Judul Lomba</th>
                                 <th className="px-5 py-3">Kategori</th>
                                 <th className="px-5 py-3">Penyelenggara</th>
-                                <th className="px-5 py-3">Batas Waktu</th>
+                                <th className="px-5 py-3 whitespace-nowrap">Tanggal Mulai</th>
+                                <th className="px-5 py-3 whitespace-nowrap">Waktu Mulai</th>
+                                <th className="px-5 py-3 whitespace-nowrap">Tanggal Akhir</th>
+                                <th className="px-5 py-3 whitespace-nowrap">Waktu Akhir</th>
                                 <th className="px-5 py-3">Status</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-[#E2E8F0]">
                             {lombaTerbaru.length === 0 ? (
                                 <tr>
-                                    <td colSpan={5} className="px-5 py-8 text-center text-xs text-[#64748B]">
+                                    <td colSpan={8} className="px-5 py-8 text-center text-xs text-[#64748B]">
                                         Belum ada data lomba.
                                     </td>
                                 </tr>
@@ -172,7 +175,10 @@ export default function Dashboard({ statistik, lombaTerbaru = [] }) {
                                         <td className="px-5 py-3.5 font-semibold text-[#0F172A]">{lomba.judul}</td>
                                         <td className="px-5 py-3.5 text-[#475569]">{lomba.kategori}</td>
                                         <td className="px-5 py-3.5 text-[#475569]">{lomba.penyelenggara}</td>
-                                        <td className="px-5 py-3.5 text-xs text-[#475569]">{lomba.waktu_berakhir}</td>
+                                        <td className="px-5 py-3.5 text-xs whitespace-nowrap text-[#475569]">{lomba.tanggal_mulai_label || '-'}</td>
+                                        <td className="px-5 py-3.5 text-xs whitespace-nowrap text-[#475569]">{lomba.waktu_mulai_jam_label || '-'}</td>
+                                        <td className="px-5 py-3.5 text-xs whitespace-nowrap text-[#475569]">{lomba.tanggal_akhir_label || '-'}</td>
+                                        <td className="px-5 py-3.5 text-xs whitespace-nowrap text-[#475569]">{lomba.waktu_akhir_jam_label || '-'}</td>
                                         <td className="px-5 py-3.5">
                                             <span
                                                 className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${

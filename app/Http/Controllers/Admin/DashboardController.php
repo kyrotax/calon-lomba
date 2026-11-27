@@ -32,6 +32,10 @@ class DashboardController extends Controller
                 'kategori' => $c->category,
                 'status' => $c->status,
                 'penyelenggara' => $c->vendor?->organization_name ?? $c->vendor?->name ?? 'Penyelenggara',
+                'tanggal_mulai_label' => $c->start_at ? $c->start_at->timezone('Asia/Jakarta')->format('d M Y') : '-',
+                'waktu_mulai_jam_label' => $c->start_at ? $c->start_at->timezone('Asia/Jakarta')->format('H:i') . ' WIB' : '-',
+                'tanggal_akhir_label' => $c->deadline_at ? $c->deadline_at->timezone('Asia/Jakarta')->format('d M Y') : '-',
+                'waktu_akhir_jam_label' => $c->deadline_at ? $c->deadline_at->timezone('Asia/Jakarta')->format('H:i') . ' WIB' : '-',
                 'waktu_berakhir' => $c->deadline_at?->timezone('Asia/Jakarta')->format('d M Y, H:i') . ' WIB',
             ]);
 

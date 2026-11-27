@@ -125,8 +125,10 @@ export default function Index({ daftarLomba, filter }) {
                             <tr>
                                 <th className="px-5 py-3">Lomba & Penyelenggara</th>
                                 <th className="px-5 py-3">Kategori</th>
-                                <th className="px-5 py-3">Waktu Mulai</th>
-                                <th className="px-5 py-3">Waktu Berakhir</th>
+                                <th className="px-5 py-3 whitespace-nowrap">Tanggal Mulai</th>
+                                <th className="px-5 py-3 whitespace-nowrap">Waktu Mulai</th>
+                                <th className="px-5 py-3 whitespace-nowrap">Tanggal Akhir</th>
+                                <th className="px-5 py-3 whitespace-nowrap">Waktu Akhir</th>
                                 <th className="px-5 py-3">Status</th>
                                 <th className="px-5 py-3 text-right">Aksi</th>
                             </tr>
@@ -134,7 +136,7 @@ export default function Index({ daftarLomba, filter }) {
                         <tbody className="divide-y divide-[#E2E8F0]">
                             {daftarLomba.data.length === 0 ? (
                                 <tr>
-                                    <td colSpan={6} className="px-5 py-10 text-center text-xs text-[#64748B]">
+                                    <td colSpan={8} className="px-5 py-10 text-center text-xs text-[#64748B]">
                                         Tidak ada lomba yang cocok dengan filter saat ini.
                                     </td>
                                 </tr>
@@ -146,8 +148,10 @@ export default function Index({ daftarLomba, filter }) {
                                             <div className="text-xs text-[#64748B]">{item.penyelenggara}</div>
                                         </td>
                                         <td className="px-5 py-3.5 text-xs text-[#475569]">{item.kategori}</td>
-                                        <td className="px-5 py-3.5 text-xs text-[#475569]">{item.waktu_mulai_label}</td>
-                                        <td className="px-5 py-3.5 text-xs text-[#475569]">{item.waktu_berakhir_label}</td>
+                                        <td className="px-5 py-3.5 text-xs whitespace-nowrap text-[#475569]">{item.tanggal_mulai_label || '-'}</td>
+                                        <td className="px-5 py-3.5 text-xs whitespace-nowrap text-[#475569]">{item.waktu_mulai_jam_label || '-'}</td>
+                                        <td className="px-5 py-3.5 text-xs whitespace-nowrap text-[#475569]">{item.tanggal_akhir_label || '-'}</td>
+                                        <td className="px-5 py-3.5 text-xs whitespace-nowrap text-[#475569]">{item.waktu_akhir_jam_label || '-'}</td>
                                         <td className="px-5 py-3.5">
                                             <span
                                                 className={`inline-flex rounded-full border px-2.5 py-0.5 text-xs font-semibold ${

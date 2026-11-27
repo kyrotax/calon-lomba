@@ -42,6 +42,16 @@ class User extends Authenticatable
         return $this->hasOne(StudentProfile::class);
     }
 
+    public function vendorProfile(): HasOne
+    {
+        return $this->hasOne(VendorProfile::class);
+    }
+
+    public function otpVerifications(): HasMany
+    {
+        return $this->hasMany(OtpVerification::class);
+    }
+
     public function competitions(): HasMany
     {
         return $this->hasMany(Competition::class);
