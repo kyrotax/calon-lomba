@@ -12,13 +12,13 @@ export default function Landing() {
 
             <HeroSection />
 
-            <section id="tentang" className="w-full bg-calo-purple py-16 sm:py-20 lg:py-24 px-5 sm:px-8 lg:px-14 xl:px-20 2xl:px-24">
+            <section id="tentang" className="w-full bg-calo-purple py-10 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-14 xl:px-20 2xl:px-24">
                 <div className="w-full mx-auto">
                     <FlowSection />
                 </div>
             </section>
 
-            <section id="lombaPilihan" className="w-full bg-calo-purple py-16 sm:py-20 lg:py-24 px-5 sm:px-8 lg:px-14 xl:px-20 2xl:px-24 border-t-4 border-calo-lime/35">
+            <section id="lombaPilihan" className="w-full bg-calo-purple py-10 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-14 xl:px-20 2xl:px-24 border-t-4 border-calo-lime/35">
                 <div className="w-full mx-auto">
                     <CompetitionCatalogSection />
                 </div>

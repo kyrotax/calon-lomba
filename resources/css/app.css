@@ -29,13 +29,22 @@
 /* Flat 2D Motion-Graphics Giant Display Typography — bold across widescreen & laptop heights */
 .hero-giant-text {
     font-family: var(--font-display);
-    font-size: clamp(5rem, min(17.5vw, 26svh), 20rem);
-    line-height: 0.84;
+    font-size: clamp(4.75rem, min(23.5vw, 24svh), 20rem);
+    line-height: 0.85;
     letter-spacing: 0.015em;
-    transform: scaleY(1.12);
+    transform: scaleY(1.1);
     color: #B8F818;
-    text-shadow: 8px 8px 0 #521BA6;
+    text-shadow: 6px 6px 0 #521BA6;
     user-select: none;
+}
+
+@media (min-width: 640px) {
+    .hero-giant-text {
+        font-size: clamp(5rem, min(17.5vw, 26svh), 20rem);
+        line-height: 0.84;
+        transform: scaleY(1.12);
+        text-shadow: 8px 8px 0 #521BA6;
+    }
 }
 
 /* Rounded Primary Motion CTA */

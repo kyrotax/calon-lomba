@@ -17,20 +17,20 @@ export default function CompetitionCatalogSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={SPRING_BOUNCE}
-                className="mb-8 lg:mb-12"
+                className="mb-6 sm:mb-8 lg:mb-12"
             >
-                <div className="text-xs lg:text-sm xl:text-base font-extrabold uppercase tracking-[0.22em] text-white mb-2">
+                <div className="text-[11px] sm:text-xs lg:text-sm xl:text-base font-extrabold uppercase tracking-[0.22em] text-white mb-1.5 sm:mb-2">
                     REKOMENDASI TERBARU
                 </div>
                 <h3
                     className="font-display uppercase tracking-wide text-calo-lime leading-[0.94]"
-                    style={{ fontSize: 'clamp(2.4rem, 4.2vw, 4.75rem)' }}
+                    style={{ fontSize: 'clamp(2rem, 4.2vw, 4.75rem)' }}
                 >
                     LOMBA PILIHAN
                 </h3>
             </motion.div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-8 xl:gap-10">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-7 lg:gap-8 xl:gap-10">
                 {CURATED_COMPETITIONS.map((c, index) => (
                     <motion.article
                         key={c.id}
@@ -39,11 +39,11 @@ export default function CompetitionCatalogSection() {
                         viewport={VIEWPORT_ONCE}
                         transition={{ ...SPRING_BOUNCE, delay: index * 0.1 }}
                         whileHover={{ y: -5 }}
-                        className="group rounded-3xl bg-calo-purpleDark border-2 border-calo-lime/70 hover:border-calo-lime motion-card-lime p-4 sm:p-5 xl:p-6 flex flex-col justify-between gap-5"
+                        className="group w-full max-w-sm mx-auto lg:max-w-none rounded-2xl sm:rounded-3xl bg-calo-purpleDark border-2 border-calo-lime/70 hover:border-calo-lime motion-card-lime p-3.5 sm:p-5 xl:p-6 flex flex-col justify-between gap-3.5 sm:gap-5"
                     >
                         <div>
                             {/* Poster Preview Image */}
-                            <div className="relative w-full max-h-72 sm:max-h-80 lg:aspect-[4/5] lg:max-h-none rounded-2xl overflow-hidden border-2 border-calo-lime bg-calo-purple mb-5">
+                            <div className="relative w-full h-56 sm:h-64 lg:h-auto lg:aspect-[4/5] rounded-xl sm:rounded-2xl overflow-hidden border-2 border-calo-lime bg-calo-purple mb-3 sm:mb-5">
                                 <img
                                     src={c.poster}
                                     alt={`Poster ${c.title}`}
@@ -88,12 +88,12 @@ export default function CompetitionCatalogSection() {
                                 </div>
                             </div>
 
-                            <h4 className="font-condensed font-extrabold text-2xl sm:text-3xl xl:text-[2rem] uppercase text-calo-lime leading-tight">
+                            <h4 className="font-condensed font-extrabold text-xl sm:text-3xl xl:text-[2rem] uppercase text-calo-lime leading-tight">
                                 {c.title}
                             </h4>
 
-                            <div className="flex flex-wrap items-center gap-2 mt-3.5">
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-calo-purple border border-calo-lime/45 text-xs xl:text-sm font-bold text-white">
+                            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-2.5 sm:mt-3.5">
+                                <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-calo-purple border border-calo-lime/45 text-[11px] sm:text-xs xl:text-sm font-bold text-white">
                                     <svg className="w-3.5 h-3.5 text-calo-lime" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
                                         <path
                                             strokeLinecap="round"
@@ -109,7 +109,7 @@ export default function CompetitionCatalogSection() {
                                 </span>
 
                                 <span
-                                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-calo-purple border text-xs xl:text-sm font-bold ${
+                                    className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-calo-purple border text-[11px] sm:text-xs xl:text-sm font-bold ${
                                         c.requiresAdvisor ? 'border-calo-lime text-calo-lime' : 'border-white/40 text-white'
                                     }`}
                                 >
@@ -125,10 +125,10 @@ export default function CompetitionCatalogSection() {
                             </div>
                         </div>
 
-                        <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} transition={SPRING_SNAPPY} className="pt-2">
+                        <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} transition={SPRING_SNAPPY} className="pt-1 sm:pt-2">
                             <a
                                 href={detailHref}
-                                className="block w-full text-center px-6 py-3 xl:py-3.5 rounded-full bg-calo-lime hover:bg-calo-purple text-calo-purple hover:text-calo-lime border-2 border-calo-lime font-condensed font-extrabold text-sm xl:text-base uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                className="block w-full text-center px-5 sm:px-6 py-2.5 sm:py-3 xl:py-3.5 rounded-full bg-calo-lime hover:bg-calo-purple text-calo-purple hover:text-calo-lime border-2 border-calo-lime font-condensed font-extrabold text-xs sm:text-sm xl:text-base uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                             >
                                 Lihat Detail →
                             </a>

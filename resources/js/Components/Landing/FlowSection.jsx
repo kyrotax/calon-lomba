@@ -50,16 +50,16 @@ function GutterArrow({ direction, active, delay = 0.15 }) {
 
 function SpotlightContent({ info }) {
     return (
-        <div className="flex items-center justify-between gap-4 w-full">
-            <div className="flex items-center gap-4 lg:gap-5 min-w-0">
-                <span className="px-4 py-1.5 rounded-full bg-calo-lime text-calo-purple font-display text-xl xl:text-2xl flex-shrink-0">
+        <div className="flex items-center justify-between gap-3 sm:gap-4 w-full">
+            <div className="flex items-center gap-3 sm:gap-4 lg:gap-5 min-w-0">
+                <span className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-calo-lime text-calo-purple font-display text-base sm:text-xl xl:text-2xl flex-shrink-0">
                     {info.num}
                 </span>
                 <div className="min-w-0">
-                    <div className="font-condensed font-extrabold text-xl lg:text-2xl xl:text-3xl uppercase text-calo-lime leading-none">
+                    <div className="font-condensed font-extrabold text-base sm:text-xl lg:text-2xl xl:text-3xl uppercase text-calo-lime leading-none">
                         {info.title}
                     </div>
-                    <p className="text-xs sm:text-sm lg:text-base xl:text-lg font-bold text-white mt-1.5">
+                    <p className="text-[11px] sm:text-sm lg:text-base xl:text-lg font-bold text-white mt-1 sm:mt-1.5 leading-snug">
                         {info.desc}
                     </p>
                 </div>
@@ -67,9 +67,9 @@ function SpotlightContent({ info }) {
 
             <span
                 aria-hidden="true"
-                className="w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-calo-lime text-calo-purple border-2 border-calo-lime flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:scale-105"
+                className="w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full bg-calo-lime text-calo-purple border-2 border-calo-lime flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:scale-105"
             >
-                <svg className="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" strokeWidth="2.8" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" strokeWidth="2.8" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
                 </svg>
             </span>
@@ -91,21 +91,21 @@ export default function FlowSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={SPRING_BOUNCE}
-                className="mb-10 xl:mb-14"
+                className="mb-6 sm:mb-10 xl:mb-14"
             >
-                <div className="text-xs lg:text-sm xl:text-base font-extrabold uppercase tracking-[0.22em] text-white mb-2">
+                <div className="text-[11px] sm:text-xs lg:text-sm xl:text-base font-extrabold uppercase tracking-[0.22em] text-white mb-1.5 sm:mb-2">
                     TENTANG KAMI
                 </div>
                 <h2
                     className="font-display uppercase leading-[0.94] text-calo-lime"
-                    style={{ fontSize: 'clamp(2.75rem, 4.6vw, 5.5rem)' }}
+                    style={{ fontSize: 'clamp(2.1rem, 4.6vw, 5.5rem)' }}
                 >
                     ALUR DI CALO
                 </h2>
             </motion.div>
 
             {/* Dedicated 5-track grid on md+ so proportional 4:3 curved arrows sit cleanly between columns */}
-            <div className="pb-10 xl:pb-12 grid grid-cols-1 md:grid-cols-[1fr_minmax(84px,130px)_1fr_minmax(84px,130px)_1fr] lg:grid-cols-[1fr_minmax(110px,170px)_1fr_minmax(110px,170px)_1fr] gap-10 md:gap-2 items-center">
+            <div className="pb-5 sm:pb-10 xl:pb-12 grid grid-cols-1 md:grid-cols-[1fr_minmax(84px,130px)_1fr_minmax(84px,130px)_1fr] lg:grid-cols-[1fr_minmax(110px,170px)_1fr_minmax(110px,170px)_1fr] gap-5 sm:gap-10 md:gap-2 items-center">
                 {FLOW_STEPS.map((step, index) => {
                     const isActive = activeStep === step.id;
                     const isMiddle = step.id === '2';
@@ -142,7 +142,7 @@ export default function FlowSection() {
                                 >
                                     {!isMiddle ? (
                                         <>
-                                            <div className="w-full max-w-[320px] md:max-w-none lg:max-w-[380px] xl:max-w-[440px] mb-4 transition-transform duration-300 group-hover:-translate-y-1.5">
+                                            <div className="w-full max-w-[240px] sm:max-w-[260px] md:max-w-none lg:max-w-[380px] xl:max-w-[440px] mb-2.5 sm:mb-4 transition-transform duration-300 group-hover:-translate-y-1.5">
                                                 <img
                                                     src={step.image}
                                                     alt={step.imageAlt}
@@ -154,7 +154,7 @@ export default function FlowSection() {
                                                 />
                                             </div>
                                             <span
-                                                className={`w-20 h-20 xl:w-24 xl:h-24 2xl:w-28 2xl:h-28 rounded-3xl flex items-center justify-center font-display text-4xl xl:text-5xl border-4 shadow-[0_6px_0_#521BA6] transition-[transform,background-color,color,border-color] duration-200 ${
+                                                className={`w-14 h-14 sm:w-20 sm:h-20 xl:w-24 xl:h-24 2xl:w-28 2xl:h-28 rounded-2xl sm:rounded-3xl flex items-center justify-center font-display text-2xl sm:text-4xl xl:text-5xl border-4 shadow-[0_6px_0_#521BA6] transition-[transform,background-color,color,border-color] duration-200 ${
                                                     isActive
                                                         ? 'bg-calo-lime text-calo-purple border-calo-purpleDark scale-110'
                                                         : 'bg-calo-purpleDark text-calo-lime border-calo-lime'
@@ -162,15 +162,15 @@ export default function FlowSection() {
                                             >
                                                 {step.num}
                                             </span>
-                                            <div className="mt-3 xl:mt-4 font-display text-3xl xl:text-4xl 2xl:text-5xl uppercase tracking-wide text-calo-lime">
+                                            <div className="mt-2 sm:mt-3 xl:mt-4 font-display text-xl sm:text-3xl xl:text-4xl 2xl:text-5xl uppercase tracking-wide text-calo-lime">
                                                 {step.title}
                                             </div>
                                         </>
                                     ) : (
                                         <>
-                                            <div className="flex flex-col items-center mb-0 mt-4 md:mt-0 md:mb-4">
+                                            <div className="flex flex-col items-center mb-0 mt-2.5 sm:mt-4 md:mt-0 md:mb-4">
                                                 <span
-                                                    className={`w-20 h-20 xl:w-24 xl:h-24 2xl:w-28 2xl:h-28 rounded-3xl flex items-center justify-center font-display text-4xl xl:text-5xl border-4 shadow-[0_6px_0_#521BA6] transition-[transform,background-color,color,border-color] duration-200 ${
+                                                    className={`w-14 h-14 sm:w-20 sm:h-20 xl:w-24 xl:h-24 2xl:w-28 2xl:h-28 rounded-2xl sm:rounded-3xl flex items-center justify-center font-display text-2xl sm:text-4xl xl:text-5xl border-4 shadow-[0_6px_0_#521BA6] transition-[transform,background-color,color,border-color] duration-200 ${
                                                         isActive
                                                             ? 'bg-calo-lime text-calo-purple border-calo-purpleDark scale-110'
                                                             : 'bg-calo-purpleDark text-calo-lime border-calo-lime'
@@ -178,11 +178,11 @@ export default function FlowSection() {
                                                 >
                                                     {step.num}
                                                 </span>
-                                                <div className="mt-3 xl:mt-4 font-display text-3xl xl:text-4xl 2xl:text-5xl uppercase tracking-wide text-calo-lime">
+                                                <div className="mt-2 sm:mt-3 xl:mt-4 font-display text-xl sm:text-3xl xl:text-4xl 2xl:text-5xl uppercase tracking-wide text-calo-lime">
                                                     {step.title}
                                                 </div>
                                             </div>
-                                            <div className="w-full max-w-[330px] md:max-w-none lg:max-w-[390px] xl:max-w-[450px] transition-transform duration-300 group-hover:-translate-y-1.5">
+                                            <div className="w-full max-w-[245px] sm:max-w-[270px] md:max-w-none lg:max-w-[390px] xl:max-w-[450px] transition-transform duration-300 group-hover:-translate-y-1.5">
                                                 <img
                                                     src={step.image}
                                                     alt={step.imageAlt}
@@ -210,7 +210,7 @@ export default function FlowSection() {
                 <a
                     href={currentInfo.href}
                     aria-label={`${currentInfo.title} — ${currentInfo.cta}`}
-                    className="group block px-6 py-4 lg:px-8 lg:py-5 xl:px-10 xl:py-6 rounded-2xl bg-calo-purpleDark hover:bg-calo-purpleDark/85 border-2 border-calo-lime motion-card-lime overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="group block px-4 py-3 sm:px-6 sm:py-4 lg:px-8 lg:py-5 xl:px-10 xl:py-6 rounded-2xl bg-calo-purpleDark hover:bg-calo-purpleDark/85 border-2 border-calo-lime motion-card-lime overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                     <AnimatePresence mode="wait">
                         <motion.div

@@ -26,13 +26,13 @@ export default function Navbar() {
 
     return (
         <>
-            <nav className="relative z-30 w-full px-5 sm:px-8 lg:px-14 xl:px-20 2xl:px-24 pt-4 sm:pt-5 lg:pt-6 flex items-center justify-between gap-4">
+            <nav className="relative z-30 w-full px-4 sm:px-8 lg:px-14 xl:px-20 2xl:px-24 pt-3 sm:pt-5 lg:pt-6 flex items-center justify-between gap-3 sm:gap-4">
                 <a
                     href="#beranda"
                     className="flex items-center group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calo-lime"
                     aria-label="Beranda CaLo"
                 >
-                    <CaloLogo className="h-11 sm:h-12 lg:h-14 xl:h-16 w-auto transition-transform duration-200 group-hover:scale-105" />
+                    <CaloLogo className="h-9 sm:h-12 lg:h-14 xl:h-16 w-auto transition-transform duration-200 group-hover:scale-105" />
                 </a>
 
                 <div className="hidden md:flex items-center gap-8 lg:gap-12 xl:gap-16">
@@ -51,10 +51,10 @@ export default function Navbar() {
                     ))}
                 </div>
 
-                <div className="flex items-center gap-2.5 sm:gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
                     <a
                         href={actionHref}
-                        className="px-5 sm:px-7 lg:px-9 xl:px-11 py-2.5 lg:py-3 xl:py-3.5 text-xs lg:text-sm xl:text-base font-extrabold uppercase tracking-[0.18em] text-calo-lime border-2 border-calo-lime bg-calo-purpleDark hover:bg-calo-lime hover:text-calo-purple transition-colors rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        className="px-4 sm:px-7 lg:px-9 xl:px-11 py-2 sm:py-2.5 lg:py-3 xl:py-3.5 text-[11px] sm:text-xs lg:text-sm xl:text-base font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-calo-lime border-2 border-calo-lime bg-calo-purpleDark hover:bg-calo-lime hover:text-calo-purple transition-colors rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                         {actionLabel}
                     </a>
@@ -64,7 +64,7 @@ export default function Navbar() {
                         onClick={() => setMobileOpen((prev) => !prev)}
                         aria-label="Buka Menu Navigasi"
                         aria-expanded={mobileOpen}
-                        className="md:hidden w-10 h-10 flex items-center justify-center rounded-xl border-2 border-calo-lime bg-calo-purpleDark text-calo-lime cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        className="md:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl border-2 border-calo-lime bg-calo-purpleDark text-calo-lime cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
                             {mobileOpen ? (
