@@ -66,13 +66,11 @@ export default function Dashboard({ statistik, lombaTerbaru = [] }) {
                         </span>
                     </div>
                     <div className="mt-3">
-                        <div className="flex items-baseline gap-2">
-                            <span className="text-3xl font-extrabold text-[#0F172A]">
-                                {statistik.vendor_terverifikasi}
-                            </span>
-                            <span className="text-xs text-[#64748B]">
-                                / {statistik.vendor_belum_otp} belum OTP
-                            </span>
+                        <div className="text-3xl font-extrabold text-[#0F172A]">
+                            {statistik.vendor_terverifikasi}
+                        </div>
+                        <div className="mt-0.5 text-xs text-[#64748B]">
+                            {statistik.vendor_belum_otp} belum OTP
                         </div>
                         <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                             <div

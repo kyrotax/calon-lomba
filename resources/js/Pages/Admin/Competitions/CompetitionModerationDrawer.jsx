@@ -6,12 +6,14 @@ export default function CompetitionModerationDrawer({ terbuka, onTutup, lomba, m
     const [alasanHapus, setAlasanHapus] = useState('');
     const [errorHapus, setErrorHapus] = useState('');
 
-    const { data, setData, put, processing, errors, clearErrors } = useForm({
+    const { data, setData, put, processing, errors, clearErrors, transform } = useForm({
         judul: '',
         kategori: '',
         tautan_pendaftaran: '',
+        tanggal_mulai: '',
         waktu_mulai: '',
-        waktu_berakhir: '',
+        tanggal_akhir: '',
+        waktu_akhir: '',
     });
 
     useEffect(() => {
@@ -19,12 +21,16 @@ export default function CompetitionModerationDrawer({ terbuka, onTutup, lomba, m
         setAlasanHapus('');
         setErrorHapus('');
         if (lomba) {
+            const [tglMulai = '', jamMulai = ''] = (lomba.waktu_mulai || '').split('T');
+            const [tglAkhir = '', jamAkhir = ''] = (lomba.waktu_berakhir || '').split('T');
             setData({
                 judul: lomba.judul || '',
                 kategori: lomba.kategori || '',
                 tautan_pendaftaran: lomba.tautan_pendaftaran || '',
-                waktu_mulai: lomba.waktu_mulai || '',
-                waktu_berakhir: lomba.waktu_berakhir || '',
+                tanggal_mulai: tglMulai,
+                waktu_mulai: jamMulai,
+                tanggal_akhir: tglAkhir,
+                waktu_akhir: jamAkhir,
             });
         }
     }, [lomba, terbuka]);
@@ -33,6 +39,17 @@ export default function CompetitionModerationDrawer({ terbuka, onTutup, lomba, m
 
     const handleSimpan = (e) => {
         e.preventDefault();
+        transform((formData) => ({
+            judul: formData.judul,
+            kategori: formData.kategori,
+            tautan_pendaftaran: formData.tautan_pendaftaran,
+            waktu_mulai: formData.tanggal_mulai
+                ? `${formData.tanggal_mulai}T${formData.waktu_mulai || '00:00'}`
+                : '',
+            waktu_berakhir: formData.tanggal_akhir
+                ? `${formData.tanggal_akhir}T${formData.waktu_akhir || '23:59'}`
+                : '',
+        }));
         put(`/admin/competitions/${lomba.id}`, {
             preserveScroll: true,
             onSuccess: () => onTutup(),
@@ -113,20 +130,39 @@ export default function CompetitionModerationDrawer({ terbuka, onTutup, lomba, m
 
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div>
+                                <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Tanggal Mulai (WIB)</label>
+                                <input
+                                    type="date"
+                                    value={data.tanggal_mulai}
+                                    onChange={(e) => setData('tanggal_mulai', e.target.value)}
+                                    className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs focus:border-[#6D28D0] focus:outline-none"
+                                />
+                            </div>
+                            <div>
                                 <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Waktu Mulai (WIB)</label>
                                 <input
-                                    type="datetime-local"
+                                    type="time"
                                     value={data.waktu_mulai}
                                     onChange={(e) => setData('waktu_mulai', e.target.value)}
                                     className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs focus:border-[#6D28D0] focus:outline-none"
                                 />
                             </div>
                             <div>
-                                <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Waktu Berakhir (WIB)</label>
+                                <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Tanggal Akhir (WIB)</label>
                                 <input
-                                    type="datetime-local"
-                                    value={data.waktu_berakhir}
-                                    onChange={(e) => setData('waktu_berakhir', e.target.value)}
+                                    type="date"
+                                    value={data.tanggal_akhir}
+                                    onChange={(e) => setData('tanggal_akhir', e.target.value)}
+                                    required
+                                    className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs focus:border-[#6D28D0] focus:outline-none"
+                                />
+                            </div>
+                            <div>
+                                <label className="mb-1 block text-xs font-semibold text-[#0F172A]">Waktu Akhir (WIB)</label>
+                                <input
+                                    type="time"
+                                    value={data.waktu_akhir}
+                                    onChange={(e) => setData('waktu_akhir', e.target.value)}
                                     required
                                     className="w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs focus:border-[#6D28D0] focus:outline-none"
                                 />
