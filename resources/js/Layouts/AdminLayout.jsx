@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Link, usePage } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import {
     LayoutDashboard,
     Users,
     Trophy,
     ClipboardList,
     ArrowLeft,
+    LogOut,
     Menu,
     X,
     CheckCircle2,
@@ -71,6 +72,15 @@ export default function AdminLayout({ judul, subjudul, aksiAtas, children }) {
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Kembali ke Website</span>
                 </Link>
+
+                <button
+                    type="button"
+                    onClick={() => router.post('/logout')}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-rose-300/40 bg-rose-950/35 px-3 py-2.5 text-xs font-semibold text-[#F5F3FF] transition-colors hover:bg-rose-600 hover:text-white"
+                >
+                    <LogOut className="h-3.5 w-3.5" />
+                    <span>Keluar (Logout)</span>
+                </button>
 
                 <div className="rounded-xl border border-[#F5F3FF]/15 bg-[#521BA6]/70 p-3 text-[11.5px] text-[#F5F3FF]/80">
                     <strong className="mb-0.5 block text-xs text-[#B8F818]">Mode Admin Aktif</strong>
