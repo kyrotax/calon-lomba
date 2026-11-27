@@ -429,9 +429,11 @@ export default function AuthPortal({ initialView = 'rolePicker' }) {
                         initial={{ opacity: 0, y: 56 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ ...SPRING_BOUNCE, delay: 0.08 }}
-                        className="w-full max-w-[480px] lg:max-w-[540px] xl:max-w-[580px] 2xl:max-w-[640px] md:min-h-[82svh] lg:min-h-[85svh] 2xl:min-h-[88svh] rounded-t-[36px] 2xl:rounded-t-[44px] rounded-b-none bg-calo-purpleDark border-2 border-b-0 border-calo-lime docked-sheet px-6 sm:px-8 lg:px-9 xl:px-10 2xl:px-12 py-6 sm:py-7 lg:py-8 2xl:py-10 flex flex-col justify-center"
+                        className="w-full max-w-[480px] lg:max-w-[540px] xl:max-w-[580px] 2xl:max-w-[640px] md:h-[86svh] lg:h-[88svh] 2xl:h-[90svh] rounded-t-[36px] 2xl:rounded-t-[44px] rounded-b-none bg-calo-purpleDark border-2 border-b-0 border-calo-lime docked-sheet overflow-hidden flex flex-col"
                     >
-                        <AnimatePresence mode="wait">
+                        <div className="flex-1 overflow-y-auto px-6 sm:px-8 lg:px-9 xl:px-10 2xl:px-12 py-6 sm:py-7 lg:py-8 2xl:py-10 flex flex-col">
+                            <div className="my-auto w-full">
+                                <AnimatePresence mode="wait">
                             {/* VIEW 0: MASUK SEBAGAI (ROLE PICKER) */}
                             {view === 'rolePicker' && (
                                 <motion.div
@@ -1189,7 +1191,9 @@ export default function AuthPortal({ initialView = 'rolePicker' }) {
                                     </div>
                                 </motion.div>
                             )}
-                        </AnimatePresence>
+                                </AnimatePresence>
+                            </div>
+                        </div>
                     </motion.div>
                 </section>
             </main>
