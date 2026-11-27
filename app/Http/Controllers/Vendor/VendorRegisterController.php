@@ -18,7 +18,7 @@ class VendorRegisterController extends Controller
 {
     public function show(): Response
     {
-        return Inertia::render('Vendor/Auth/Register');
+        return Inertia::render('Auth/VendorRegister');
     }
 
     public function store(Request $request, OtpSenderInterface $otpSender): RedirectResponse

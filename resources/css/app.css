@@ -6,6 +6,120 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-calo-purple: #6D28D0;
+    --color-calo-purpleDark: #521BA6;
+    --color-calo-lime: #B8F818;
+    --color-calo-white: #F5F3FF;
+    --color-calo-leaf: #598B2E;
+
+    --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+    --font-condensed: 'Barlow Condensed', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-calo-purple);
+        color: var(--color-calo-lime);
+        font-family: var(--font-sans);
+        overflow-x: hidden;
+    }
+}
+
+/* Flat 2D Motion-Graphics Giant Display Typography — bold across widescreen & laptop heights */
+.hero-giant-text {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, min(17.5vw, 26svh), 20rem);
+    line-height: 0.84;
+    letter-spacing: 0.015em;
+    transform: scaleY(1.12);
+    color: #B8F818;
+    text-shadow: 8px 8px 0 #521BA6;
+    user-select: none;
+}
+
+/* Rounded Primary Motion CTA */
+.btn-chamfer {
+    border-radius: 9999px;
+    box-shadow: 0 5px 0 #3E1282;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+}
+.btn-chamfer:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #3E1282;
+}
+.btn-chamfer:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #3E1282;
+}
+
+/* Clean Motion Hover Offset */
+.motion-card-lime {
+    box-shadow: 6px 6px 0 #B8F818;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.motion-card-lime:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 #B8F818;
+}
+
+/* Bottom-docked flat sheet on Auth Portal */
+.docked-sheet {
+    box-shadow: 8px 0 0 #B8F818;
+}
+
+.btn-pill-motion {
+    box-shadow: 0 5px 0 #3E1282;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+.btn-pill-motion:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #3E1282;
+}
+.btn-pill-motion:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 2px 0 #3E1282;
+}
+
+.role-option {
+    box-shadow: 4px 4px 0 #3E1282;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+.role-option:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #B8F818;
+}
+
+.hex-badge {
+    position: relative;
+    width: 48px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+@keyframes kineticBob {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(4deg); }
+}
+.kinetic-shape {
+    animation: kineticBob 4s ease-in-out infinite;
+}
+
+@keyframes cartoonFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(-0.8deg); }
+}
+.cartoon-float {
+    animation: cartoonFloat 4.8s ease-in-out infinite;
+}
+
+@keyframes cartoonStepBob {
+    0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+    50% { transform: translateY(-7px) rotate(1deg) scale(1.015); }
+}
+.cartoon-step-bob {
+    animation: cartoonStepBob 4.2s ease-in-out infinite;
 }
