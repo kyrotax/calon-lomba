@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 import { motion } from 'motion/react';
 import { COMPETITIONS } from '../../data/mockLandingData';
 import { SPRING_BOUNCE, SPRING_SNAPPY, VIEWPORT_ONCE } from '../../lib/motionPresets';
@@ -6,6 +6,10 @@ import { SPRING_BOUNCE, SPRING_SNAPPY, VIEWPORT_ONCE } from '../../lib/motionPre
 const CURATED_COMPETITIONS = COMPETITIONS.slice(0, 3);
 
 export default function CompetitionCatalogSection() {
+    const { auth } = usePage().props;
+    const role = auth?.user?.role;
+    const detailHref = role === 'admin' ? '/admin/dashboard' : role === 'vendor' ? '/vendor/competitions' : '/login';
+
     return (
         <div>
             <motion.div
@@ -122,12 +126,12 @@ export default function CompetitionCatalogSection() {
                         </div>
 
                         <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} transition={SPRING_SNAPPY} className="pt-2">
-                            <Link
-                                href="/login"
+                            <a
+                                href={detailHref}
                                 className="block w-full text-center px-6 py-3 xl:py-3.5 rounded-full bg-calo-lime hover:bg-calo-purple text-calo-purple hover:text-calo-lime border-2 border-calo-lime font-condensed font-extrabold text-sm xl:text-base uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                             >
                                 Lihat Detail →
-                            </Link>
+                            </a>
                         </motion.div>
                     </motion.article>
                 ))}

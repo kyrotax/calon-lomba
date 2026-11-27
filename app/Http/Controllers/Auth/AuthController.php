@@ -68,6 +68,10 @@ class AuthController extends Controller
             return redirect()->intended('/admin/dashboard');
         }
 
+        if ($user->role === 'vendor') {
+            return redirect()->intended('/vendor/competitions');
+        }
+
         return redirect()->intended('/');
     }
 

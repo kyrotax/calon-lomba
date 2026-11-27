@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, router } from '@inertiajs/react';
+import { router } from '@inertiajs/react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SPRING_BOUNCE } from '../../lib/motionPresets';
 import AntigravityGrid from '../AntigravityGrid';
@@ -396,13 +396,13 @@ export default function AuthPortal({ initialView = 'rolePicker' }) {
                     transition={SPRING_BOUNCE}
                     className="md:col-span-6 flex flex-col justify-center pb-4 md:pb-10 lg:pb-12"
                 >
-                    <Link
+                    <a
                         href="/"
                         className="inline-flex items-center w-fit group mb-5 lg:mb-7 2xl:mb-9 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calo-lime"
                         aria-label="Kembali ke Beranda CaLo"
                     >
                         <CaloLogo className="h-11 sm:h-12 lg:h-14 xl:h-16 2xl:h-20 w-auto transition-transform duration-200 group-hover:scale-105" />
-                    </Link>
+                    </a>
 
                     <h1
                         className="font-display uppercase leading-[0.9] text-calo-lime drop-shadow-[6px_6px_0_#521BA6]"

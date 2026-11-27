@@ -109,6 +109,32 @@ class AuthTest extends TestCase
         ])->assertStatus(429);
     }
 
+    public function test_vendor_redirects_to_vendor_competitions_after_login(): void
+    {
+        $vendor = User::factory()->create([
+            'role' => 'vendor',
+            'is_active' => true,
+            'password' => Hash::make('password123'),
+        ]);
+
+        $this->post('/login', [
+            'email' => $vendor->email,
+            'kata_sandi' => 'password123',
+        ])->assertRedirect('/vendor/competitions');
+
+        $this->assertAuthenticatedAs($vendor);
+    }
+
+    public function test_authenticated_admin_and_vendor_visiting_guest_auth_routes_redirect_to_dashboard(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $vendor = User::factory()->create(['role' => 'vendor']);
+
+        $this->actingAs($admin)->get('/login')->assertRedirect('/admin/dashboard');
+        $this->actingAs($vendor)->get('/login')->assertRedirect('/vendor/competitions');
+        $this->actingAs($vendor)->get('/vendor/register')->assertRedirect('/vendor/competitions');
+    }
+
     public function test_authenticated_user_can_logout(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);

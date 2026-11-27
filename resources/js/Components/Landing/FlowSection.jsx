@@ -1,5 +1,4 @@
 import { Fragment, useState } from 'react';
-import { Link } from '@inertiajs/react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FLOW_STEPS } from '../../data/mockLandingData';
 import { SPRING_BOUNCE, SPRING_SNAPPY, VIEWPORT_ONCE } from '../../lib/motionPresets';
@@ -208,43 +207,23 @@ export default function FlowSection() {
 
             {/* Whole shape acts as the interactive navigation trigger with a clean right-arrow indicator */}
             <div className="pt-2">
-                {currentInfo.isInertiaLink ? (
-                    <Link
-                        href={currentInfo.href}
-                        aria-label={`${currentInfo.title} — ${currentInfo.cta}`}
-                        className="group block px-6 py-4 lg:px-8 lg:py-5 xl:px-10 xl:py-6 rounded-2xl bg-calo-purpleDark hover:bg-calo-purpleDark/85 border-2 border-calo-lime motion-card-lime overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    >
-                        <AnimatePresence mode="wait">
-                            <motion.div
-                                key={currentInfo.id}
-                                initial={{ opacity: 0, y: 12 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={SPRING_SNAPPY}
-                            >
-                                <SpotlightContent info={currentInfo} />
-                            </motion.div>
-                        </AnimatePresence>
-                    </Link>
-                ) : (
-                    <a
-                        href={currentInfo.href}
-                        aria-label={`${currentInfo.title} — ${currentInfo.cta}`}
-                        className="group block px-6 py-4 lg:px-8 lg:py-5 xl:px-10 xl:py-6 rounded-2xl bg-calo-purpleDark hover:bg-calo-purpleDark/85 border-2 border-calo-lime motion-card-lime overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    >
-                        <AnimatePresence mode="wait">
-                            <motion.div
-                                key={currentInfo.id}
-                                initial={{ opacity: 0, y: 12 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={SPRING_SNAPPY}
-                            >
-                                <SpotlightContent info={currentInfo} />
-                            </motion.div>
-                        </AnimatePresence>
-                    </a>
-                )}
+                <a
+                    href={currentInfo.href}
+                    aria-label={`${currentInfo.title} — ${currentInfo.cta}`}
+                    className="group block px-6 py-4 lg:px-8 lg:py-5 xl:px-10 xl:py-6 rounded-2xl bg-calo-purpleDark hover:bg-calo-purpleDark/85 border-2 border-calo-lime motion-card-lime overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={currentInfo.id}
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            transition={SPRING_SNAPPY}
+                        >
+                            <SpotlightContent info={currentInfo} />
+                        </motion.div>
+                    </AnimatePresence>
+                </a>
             </div>
         </div>
     );

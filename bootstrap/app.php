@@ -21,6 +21,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'vendor.otp' => \App\Http\Middleware\EnsureVendorOtpVerified::class,
             'vendor.profile' => \App\Http\Middleware\EnsureVendorProfileComplete::class,
         ]);
+        $middleware->redirectUsersTo(function (Request $request) {
+            return match ($request->user()?->role) {
+                'admin' => '/admin/dashboard',
+                'vendor' => '/vendor/competitions',
+                default => '/',
+            };
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

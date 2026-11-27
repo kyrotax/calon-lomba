@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 import CaloLogo from '../CaloLogo';
 
 const NAV_LINKS = [
@@ -9,8 +9,20 @@ const NAV_LINKS = [
     { href: '#partner', label: 'PARTNER WITH US', primary: false },
 ];
 
+function getDashboardHref(user) {
+    if (!user) return '/login';
+    if (user.role === 'admin') return '/admin/dashboard';
+    if (user.role === 'vendor') return '/vendor/competitions';
+    return '/login';
+}
+
 export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
+    const { auth } = usePage().props;
+    const authUser = auth?.user;
+    const isDashboardRole = authUser?.role === 'admin' || authUser?.role === 'vendor';
+    const actionHref = getDashboardHref(authUser);
+    const actionLabel = isDashboardRole ? 'DASHBOARD' : 'MASUK';
 
     return (
         <>
@@ -41,10 +53,10 @@ export default function Navbar() {
 
                 <div className="flex items-center gap-2.5 sm:gap-3">
                     <a
-                        href="/login"
+                        href={actionHref}
                         className="px-5 sm:px-7 lg:px-9 xl:px-11 py-2.5 lg:py-3 xl:py-3.5 text-xs lg:text-sm xl:text-base font-extrabold uppercase tracking-[0.18em] text-calo-lime border-2 border-calo-lime bg-calo-purpleDark hover:bg-calo-lime hover:text-calo-purple transition-colors rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
-                        MASUK
+                        {actionLabel}
                     </a>
 
                     <button
