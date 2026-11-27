@@ -429,9 +429,9 @@ export default function AuthPortal({ initialView = 'rolePicker' }) {
                         initial={{ opacity: 0, y: 56 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ ...SPRING_BOUNCE, delay: 0.08 }}
-                        className="w-full max-w-[480px] lg:max-w-[540px] xl:max-w-[580px] 2xl:max-w-[640px] md:h-[86svh] lg:h-[88svh] 2xl:h-[90svh] rounded-t-[36px] 2xl:rounded-t-[44px] rounded-b-none bg-calo-purpleDark border-2 border-b-0 border-calo-lime docked-sheet overflow-hidden flex flex-col"
+                        className="w-full max-w-[440px] lg:max-w-[490px] xl:max-w-[530px] 2xl:max-w-[580px] md:h-[84svh] lg:h-[86svh] 2xl:h-[88svh] rounded-t-[32px] 2xl:rounded-t-[40px] rounded-b-none bg-calo-purpleDark border-2 border-b-0 border-calo-lime docked-sheet overflow-hidden flex flex-col"
                     >
-                        <div className="flex-1 overflow-y-auto px-6 sm:px-8 lg:px-9 xl:px-10 2xl:px-12 py-6 sm:py-7 lg:py-8 2xl:py-10 flex flex-col">
+                        <div className="flex-1 overflow-y-auto px-5 sm:px-7 lg:px-8 xl:px-9 2xl:px-11 py-5 sm:py-6 lg:py-7 2xl:py-9 flex flex-col">
                             <div className="my-auto w-full">
                                 <AnimatePresence mode="wait">
                             {/* VIEW 0: MASUK SEBAGAI (ROLE PICKER) */}
@@ -443,16 +443,16 @@ export default function AuthPortal({ initialView = 'rolePicker' }) {
                                     exit={{ opacity: 0, y: -12, transition: { duration: 0.14 } }}
                                     transition={SPRING_BOUNCE}
                                 >
-                                    <div className="text-center mb-5 lg:mb-6 2xl:mb-8">
-                                        <h2 className="font-display text-4xl sm:text-[2.75rem] xl:text-5xl 2xl:text-[3.75rem] uppercase tracking-wide text-calo-lime leading-none">
+                                    <div className="text-center mb-4 lg:mb-5 2xl:mb-6">
+                                        <h2 className="font-display text-3xl sm:text-[2.35rem] xl:text-[2.65rem] 2xl:text-5xl uppercase tracking-wide text-calo-lime leading-none">
                                             MASUK SEBAGAI
                                         </h2>
-                                        <p className="text-xs sm:text-sm 2xl:text-base font-bold text-white mt-2 2xl:mt-3">
+                                        <p className="text-xs sm:text-sm font-bold text-white mt-1.5 2xl:mt-2">
                                             Pilih peran akun kamu untuk melanjutkan.
                                         </p>
                                     </div>
 
-                                    <div className="space-y-2.5 sm:space-y-3 2xl:space-y-4">
+                                    <div className="space-y-2 sm:space-y-2.5 2xl:space-y-3">
                                         {ROLE_ORDER.map((roleKey, idx) => {
                                             const cfg = ROLE_CONFIG[roleKey];
                                             return (
@@ -465,20 +465,20 @@ export default function AuthPortal({ initialView = 'rolePicker' }) {
                                                     whileHover={{ x: -2, y: -2 }}
                                                     whileTap={{ scale: 0.98 }}
                                                     onClick={() => openLoginForRole(roleKey)}
-                                                    className="role-option w-full p-3 sm:p-3.5 xl:p-4 2xl:p-5 rounded-2xl bg-calo-purple border-2 border-calo-lime/75 hover:border-calo-lime flex items-center justify-between gap-3 2xl:gap-4 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                                    className="role-option w-full p-2.5 sm:p-3 xl:p-3.5 2xl:p-4 rounded-2xl bg-calo-purple border-2 border-calo-lime/75 hover:border-calo-lime flex items-center justify-between gap-3 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                                 >
-                                                    <div className="flex items-center gap-3 2xl:gap-4 min-w-0">
-                                                        <span className="w-10 h-10 xl:w-11 xl:h-11 2xl:w-13 2xl:h-13 rounded-xl bg-calo-lime text-calo-purple flex items-center justify-center flex-shrink-0">
+                                                    <div className="flex items-center gap-3 min-w-0">
+                                                        <span className="w-9 h-9 xl:w-10 xl:h-10 2xl:w-11 2xl:h-11 rounded-xl bg-calo-lime text-calo-purple flex items-center justify-center flex-shrink-0">
                                                             <RoleIcon role={roleKey} />
                                                         </span>
                                                         <div className="min-w-0">
-                                                            <div className="font-condensed font-extrabold text-xl sm:text-2xl 2xl:text-[1.75rem] uppercase leading-none text-calo-lime">
+                                                            <div className="font-condensed font-extrabold text-lg sm:text-xl 2xl:text-2xl uppercase leading-none text-calo-lime">
                                                                 {cfg.label}
                                                             </div>
-                                                            <div className="text-xs 2xl:text-sm font-bold text-white mt-1 leading-snug">{cfg.desc}</div>
+                                                            <div className="text-[11px] sm:text-xs 2xl:text-sm font-bold text-white mt-0.5 leading-snug">{cfg.desc}</div>
                                                         </div>
                                                     </div>
-                                                    <span className="text-calo-lime font-extrabold text-lg 2xl:text-2xl group-hover:translate-x-1 transition-transform flex-shrink-0" aria-hidden="true">
+                                                    <span className="text-calo-lime font-extrabold text-base sm:text-lg group-hover:translate-x-1 transition-transform flex-shrink-0" aria-hidden="true">
                                                         →
                                                     </span>
                                                 </motion.button>
@@ -487,15 +487,15 @@ export default function AuthPortal({ initialView = 'rolePicker' }) {
                                     </div>
 
                                     {/* Direct Sign-Up Action Row (Matches Reference 2-Pill Bottom Rhythm) */}
-                                    <div className="mt-5 lg:mt-6 2xl:mt-8">
-                                        <div className="flex items-center gap-3 mb-3.5 2xl:mb-4">
+                                    <div className="mt-4 lg:mt-5 2xl:mt-6">
+                                        <div className="flex items-center gap-3 mb-2.5 sm:mb-3">
                                             <div className="h-[2px] flex-1 bg-calo-lime/30" />
-                                            <span className="text-[11px] 2xl:text-xs font-extrabold uppercase tracking-[0.16em] text-white">
+                                            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.16em] text-white">
                                                 BELUM PUNYA AKUN?
                                             </span>
                                             <div className="h-[2px] flex-1 bg-calo-lime/30" />
                                         </div>
-                                        <div className="grid grid-cols-2 gap-3 2xl:gap-4">
+                                        <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                                             <button
                                                 type="button"
                                                 onClick={() => {
@@ -503,7 +503,7 @@ export default function AuthPortal({ initialView = 'rolePicker' }) {
                                                     clearToast();
                                                     setView('registerStudent');
                                                 }}
-                                                className="btn-pill-motion py-2.5 sm:py-3 2xl:py-3.5 px-4 rounded-full bg-calo-lime text-calo-purple border-2 border-calo-lime inline-flex items-center justify-center gap-2 text-xs 2xl:text-sm font-extrabold uppercase tracking-wider hover:bg-white hover:border-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                                className="btn-pill-motion py-2 sm:py-2.5 2xl:py-3 px-4 rounded-full bg-calo-lime text-calo-purple border-2 border-calo-lime inline-flex items-center justify-center gap-2 text-xs 2xl:text-sm font-extrabold uppercase tracking-wider hover:bg-white hover:border-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                             >
                                                 <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24" aria-hidden="true">
                                                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6" />
@@ -517,7 +517,7 @@ export default function AuthPortal({ initialView = 'rolePicker' }) {
                                                     clearToast();
                                                     setView('registerVendor');
                                                 }}
-                                                className="btn-pill-motion py-2.5 sm:py-3 2xl:py-3.5 px-4 rounded-full bg-calo-purple text-calo-lime border-2 border-calo-lime inline-flex items-center justify-center gap-2 text-xs 2xl:text-sm font-extrabold uppercase tracking-wider hover:bg-calo-lime hover:text-calo-purple cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                                className="btn-pill-motion py-2 sm:py-2.5 2xl:py-3 px-4 rounded-full bg-calo-purple text-calo-lime border-2 border-calo-lime inline-flex items-center justify-center gap-2 text-xs 2xl:text-sm font-extrabold uppercase tracking-wider hover:bg-calo-lime hover:text-calo-purple cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                             >
                                                 <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24" aria-hidden="true">
                                                     <path strokeLinecap="round" strokeLinejoin="round" d="M8 21h8m-4-4v4m-5-9V4h10v8a5 5 0 01-10 0z" />
