@@ -6,7 +6,7 @@ const NAV_LINKS = [
     { href: '#beranda', label: 'BERANDA', primary: true },
     { href: '#tentang', label: 'TENTANG KAMI', primary: false },
     { href: '#lombaPilihan', label: 'LOMBA PILIHAN', primary: false },
-    { href: '#partner', label: 'PARTNER WITH US', primary: false },
+    { href: '#partner', label: 'MITRA LOMBA', primary: false },
 ];
 
 function getDashboardHref(user) {

@@ -92,7 +92,11 @@ function BackButton({ onClick }) {
     );
 }
 
-export default function AuthPortal({ initialView = 'rolePicker' }) {
+export default function AuthPortal({
+    initialView = 'rolePicker',
+    initialOtpEmail = '',
+    initialResendCooldown = 60,
+}) {
     const [view, setView] = useState(initialView);
     const [selectedRole, setSelectedRole] = useState('student');
 
@@ -125,10 +129,10 @@ export default function AuthPortal({ initialView = 'rolePicker' }) {
     const [vendorErrors, setVendorErrors] = useState({});
 
     // OTP state (BR-OTP-01..03)
-    const [otpTargetEmail, setOtpTargetEmail] = useState('');
+    const [otpTargetEmail, setOtpTargetEmail] = useState(initialOtpEmail);
     const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', '']);
     const [otpSecondsLeft, setOtpSecondsLeft] = useState(600);
-    const [resendCooldown, setResendCooldown] = useState(60);
+    const [resendCooldown, setResendCooldown] = useState(initialResendCooldown);
     const [otpError, setOtpError] = useState('');
     const otpInputRefs = useRef([]);
 
@@ -350,10 +354,24 @@ export default function AuthPortal({ initialView = 'rolePicker' }) {
 
     const handleResendOtp = () => {
         if (resendCooldown > 0) return;
-        setOtpSecondsLeft(600);
-        setResendCooldown(60);
         setOtpError('');
-        showToast('Kode OTP baru telah dikirim ke email. Kode sebelumnya otomatis dibatalkan.', 'success');
+        router.post(
+            '/vendor/resend-otp',
+            {},
+            {
+                preserveScroll: true,
+                onSuccess: () => {
+                    setOtpSecondsLeft(600);
+                    setResendCooldown(60);
+                    showToast('Kode OTP baru telah dikirim ke email. Kode sebelumnya otomatis dibatalkan.', 'success');
+                },
+                onError: (errors) => {
+                    const msg = errors.kode_otp || 'Gagal mengirim ulang OTP. Silakan tunggu sebentar.';
+                    setOtpError(msg);
+                    showToast(msg, 'error');
+                },
+            }
+        );
     };
 
     const handleOtpSubmit = (e) => {
@@ -370,7 +388,17 @@ export default function AuthPortal({ initialView = 'rolePicker' }) {
             return;
         }
         setOtpError('');
-        showToast('OTP terverifikasi! Mengarahkan ke halaman Lengkapi Profil Vendor (/vendor/profile)…', 'success');
+        router.post(
+            '/vendor/verify-otp',
+            { kode_otp: code },
+            {
+                onError: (errors) => {
+                    const msg = errors.kode_otp || 'Kode OTP tidak valid atau sudah kedaluwarsa.';
+                    setOtpError(msg);
+                    showToast(msg, 'error');
+                },
+            }
+        );
     };
 
     const activeRoleCfg = ROLE_CONFIG[selectedRole];
