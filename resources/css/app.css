@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './team360.css';
 
 @source '../views/**/*.blade.php';
 @source '../js/**/*.{jsx,tsx,js,ts}';
@@ -8,6 +9,8 @@
 @theme {
     --color-calo-purple: #6D28D0;
     --color-calo-purpleDark: #521BA6;
+    --color-calo-purpleShadow: #3E1282;
+    --color-calo-purpleSoft: #F5F3FF;
     --color-calo-lime: #B8F818;
     --color-calo-white: #F5F3FF;
     --color-calo-leaf: #598B2E;
@@ -22,7 +25,7 @@
         background-color: var(--color-calo-purple);
         color: var(--color-calo-lime);
         font-family: var(--font-sans);
-        overflow-x: hidden;
+        overflow-x: clip;
     }
 }
 
@@ -136,4 +139,87 @@
 }
 .cartoon-step-bob {
     animation: cartoonStepBob 4.2s ease-in-out infinite;
+}
+
+/* ==================== STUDENT PORTAL FLAT 2D UTILITIES ==================== */
+.btn-calo-lime {
+    background-color: #B8F818;
+    color: #6D28D0;
+    border: 2px solid #6D28D0;
+    box-shadow: 0 3px 0 #521BA6;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+.btn-calo-lime:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 #521BA6;
+}
+.btn-calo-lime:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #521BA6;
+}
+
+.btn-calo-purple {
+    background-color: #6D28D0;
+    color: #B8F818;
+    border: 2px solid #6D28D0;
+    box-shadow: 0 3px 0 #3E1282;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+.btn-calo-purple:hover:not(:disabled) {
+    background-color: #521BA6;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 #3E1282;
+}
+.btn-calo-purple:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #3E1282;
+}
+
+.reddit-post {
+    border: 2px solid transparent;
+    border-radius: 20px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.reddit-post:hover {
+    border-color: rgba(109, 40, 208, 0.35);
+    background-color: rgba(245, 243, 255, 0.5);
+}
+
+.team-grid-card {
+    background: #FFFFFF;
+    border: 2px solid rgba(109, 40, 208, 0.14);
+    border-radius: 24px;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.team-grid-card:hover {
+    transform: translateY(-3px);
+    border-color: #6D28D0;
+    box-shadow: 0 8px 24px rgba(109, 40, 208, 0.1);
+}
+
+.dosen-card {
+    background: #FFFFFF;
+    border: 2px solid rgba(109, 40, 208, 0.14);
+    border-radius: 24px;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.dosen-card:hover {
+    transform: translateY(-2px);
+    border-color: #6D28D0;
+    box-shadow: 0 8px 20px rgba(109, 40, 208, 0.08);
+}
+
+.student-portal-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
+.student-portal-scroll::-webkit-scrollbar-track { background: transparent; }
+.student-portal-scroll::-webkit-scrollbar-thumb { background: rgba(109, 40, 208, 0.28); border-radius: 9999px; }
+.student-portal-scroll::-webkit-scrollbar-thumb:hover { background: rgba(109, 40, 208, 0.55); }
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-calo-lime,
+    .btn-calo-purple,
+    .reddit-post,
+    .team-grid-card,
+    .dosen-card {
+        transition: none;
+    }
 }
