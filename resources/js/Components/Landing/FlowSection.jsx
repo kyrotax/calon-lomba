@@ -1,5 +1,5 @@
-import { Fragment, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { Fragment, useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { FLOW_STEPS } from '../../data/mockLandingData';
 import { SPRING_BOUNCE, SPRING_SNAPPY, VIEWPORT_ONCE } from '../../lib/motionPresets';
 
@@ -77,15 +77,27 @@ function SpotlightContent({ info }) {
     );
 }
 
-export default function FlowSection() {
+export default function FlowSection({ showEyebrow = true }) {
+    const flowRef = useRef(null);
     const [activeStep, setActiveStep] = useState('1');
+
+    const { scrollYProgress } = useScroll({
+        target: flowRef,
+        offset: ['start end', 'end start'],
+    });
+    const smoothScroll = useSpring(scrollYProgress, { stiffness: 150, damping: 28, restDelta: 0.001 });
+    const stepWaveY = [
+        useTransform(smoothScroll, [0, 1], [30, -24]),
+        useTransform(smoothScroll, [0, 1], [-18, 24]),
+        useTransform(smoothScroll, [0, 1], [38, -28]),
+    ];
 
     const currentInfo = FLOW_STEPS.find((s) => s.id === activeStep) ?? FLOW_STEPS[0];
     const arrow12Active = activeStep === '1' || activeStep === '2';
     const arrow23Active = activeStep === '2' || activeStep === '3';
 
     return (
-        <div>
+        <div ref={flowRef}>
             <motion.div
                 initial={{ opacity: 0, y: 36 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -93,9 +105,11 @@ export default function FlowSection() {
                 transition={SPRING_BOUNCE}
                 className="mb-6 sm:mb-10 xl:mb-14"
             >
-                <div className="text-[11px] sm:text-xs lg:text-sm xl:text-base font-extrabold uppercase tracking-[0.22em] text-white mb-1.5 sm:mb-2">
-                    TENTANG KAMI
-                </div>
+                {showEyebrow && (
+                    <div className="text-[11px] sm:text-xs lg:text-sm xl:text-base font-extrabold uppercase tracking-[0.22em] text-white mb-1.5 sm:mb-2">
+                        TENTANG KAMI
+                    </div>
+                )}
                 <h2
                     className="font-display uppercase leading-[0.94] text-calo-lime"
                     style={{ fontSize: 'clamp(2.1rem, 4.6vw, 5.5rem)' }}
@@ -112,12 +126,13 @@ export default function FlowSection() {
 
                     return (
                         <Fragment key={step.id}>
-                            <motion.div
-                                initial={{ opacity: 0, y: 56 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={VIEWPORT_ONCE}
-                                transition={{ ...SPRING_BOUNCE, delay: index * 0.12 }}
-                            >
+                            <motion.div style={{ y: stepWaveY[index] }} className="will-change-transform">
+                                <motion.div
+                                    initial={{ opacity: 0, y: 56 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={VIEWPORT_ONCE}
+                                    transition={{ ...SPRING_BOUNCE, delay: index * 0.12 }}
+                                >
                                 <motion.div
                                     role="button"
                                     tabIndex={0}
@@ -195,6 +210,7 @@ export default function FlowSection() {
                                             </div>
                                         </>
                                     )}
+                                </motion.div>
                                 </motion.div>
                             </motion.div>
 

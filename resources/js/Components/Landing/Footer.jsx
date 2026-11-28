@@ -1,14 +1,26 @@
+import { useRef } from 'react';
 import { usePage } from '@inertiajs/react';
+import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import CaloLogo from '../CaloLogo';
 
 export default function Footer() {
+    const footerRef = useRef(null);
     const { auth } = usePage().props;
     const role = auth?.user?.role;
     const loginHref = role === 'admin' ? '/admin/dashboard' : role === 'vendor' ? '/vendor/competitions' : '/login';
     const partnerHref = role === 'admin' ? '/admin/dashboard' : role === 'vendor' ? '/vendor/competitions' : '/vendor/register';
 
+    const { scrollYProgress } = useScroll({
+        target: footerRef,
+        offset: ['start end', 'end end'],
+    });
+    const smoothScroll = useSpring(scrollYProgress, { stiffness: 150, damping: 28, restDelta: 0.001 });
+    const watermarkY = useTransform(smoothScroll, [0, 1], [52, 0]);
+    const watermarkScale = useTransform(smoothScroll, [0, 1], [0.94, 1]);
+    const watermarkOpacity = useTransform(smoothScroll, [0, 1], [0.3, 1]);
+
     return (
-        <footer className="w-full bg-[#3E1282] pt-9 sm:pt-14 pb-0 px-4 sm:px-8 lg:px-14 overflow-hidden">
+        <footer ref={footerRef} className="w-full bg-[#3E1282] pt-9 sm:pt-14 pb-20 md:pb-0 px-4 sm:px-8 lg:px-14 overflow-hidden">
             <div className="max-w-[1280px] mx-auto grid grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 pb-7 sm:pb-10 border-b border-calo-lime/25">
                 {/* Brand */}
                 <div className="col-span-2 lg:col-span-5">
@@ -60,14 +72,14 @@ export default function Footer() {
                 </div>
             </div>
 
-            {/* Giant Watermark */}
+            {/* Giant Watermark Horizon Reveal */}
             <div className="max-w-[1280px] mx-auto pt-4 select-none pointer-events-none text-center overflow-hidden" aria-hidden="true">
-                <div
-                    className="font-display uppercase tracking-[0.04em] leading-[0.82] outline-wordmark"
-                    style={{ fontSize: 'clamp(2.5rem, 12.8vw, 12.5rem)' }}
+                <motion.div
+                    style={{ y: watermarkY, scale: watermarkScale, opacity: watermarkOpacity }}
+                    className="font-display uppercase tracking-[0.04em] leading-[0.82] outline-wordmark will-change-transform origin-bottom"
                 >
-                    CALON LOMBA
-                </div>
+                    <span style={{ fontSize: 'clamp(2.5rem, 12.8vw, 12.5rem)' }}>CALON LOMBA</span>
+                </motion.div>
             </div>
         </footer>
     );

@@ -1,27 +1,43 @@
 import { useRef } from 'react';
-import { motion } from 'motion/react';
+import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import { SPRING_BOUNCE, SPRING_SNAPPY, SPRING_SOFT } from '../../lib/motionPresets';
 import AntigravityGrid from '../AntigravityGrid';
-import Navbar from './Navbar';
 
 export default function HeroSection() {
     const heroRef = useRef(null);
+    const { scrollYProgress } = useScroll({
+        target: heroRef,
+        offset: ['start start', 'end start'],
+    });
+    const smoothScroll = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
+    const shapesY = useTransform(smoothScroll, [0, 1], [0, 72]);
+    const wordmarkY = useTransform(smoothScroll, [0, 1], [0, 48]);
+    const teamY = useTransform(smoothScroll, [0, 1], [0, -24]);
 
     return (
-        <header id="beranda" ref={heroRef} className="relative w-full min-h-[76svh] sm:min-h-[100svh] flex flex-col justify-between overflow-hidden bg-calo-purple">
+        <div
+            id="beranda"
+            ref={heroRef}
+            className="relative w-full min-h-dvh pt-[68px] sm:pt-[84px] lg:pt-[92px] flex flex-col justify-between overflow-hidden bg-calo-purple"
+        >
             <AntigravityGrid containerRef={heroRef} />
 
-            <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+            <motion.div
+                style={{ y: shapesY }}
+                className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden will-change-transform"
+                aria-hidden="true"
+            >
                 <div className="hidden lg:block absolute top-[20%] -left-10 w-28 h-28 rounded-3xl border-[6px] border-calo-purpleDark rotate-12 kinetic-shape" />
                 <div className="hidden lg:block absolute top-[24%] right-10 w-10 h-10 rounded-xl bg-calo-lime rotate-45 kinetic-shape" style={{ animationDelay: '0.8s' }} />
                 <div className="hidden md:block absolute bottom-[28%] left-12 w-6 h-6 rounded-full bg-calo-lime kinetic-shape" style={{ animationDelay: '1.5s' }} />
                 <div className="hidden md:block absolute bottom-[32%] right-16 w-20 h-20 rounded-full border-[6px] border-calo-purpleDark kinetic-shape" style={{ animationDelay: '1.1s' }} />
-            </div>
+            </motion.div>
 
-            <Navbar />
-
-            <div className="relative z-10 flex-1 w-full mx-auto flex flex-col items-center justify-end pt-6 sm:pt-4">
-                <div className="relative sm:absolute sm:inset-x-0 sm:top-[3%] flex justify-center pointer-events-none select-none z-10 mb-2 sm:mb-0">
+            <div className="relative z-10 flex-1 w-full mx-auto flex flex-col items-center justify-between sm:justify-end pt-4 sm:pt-4">
+                <motion.div
+                    style={{ y: wordmarkY }}
+                    className="relative sm:absolute sm:inset-x-0 sm:top-[3%] flex justify-center pointer-events-none select-none z-10 my-auto sm:my-0 will-change-transform"
+                >
                     <motion.h1
                         initial={{ opacity: 0, y: 42, scale: 0.93 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -31,26 +47,30 @@ export default function HeroSection() {
                     >
                         PRESTASI
                     </motion.h1>
-                </div>
+                </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: 68, scale: 0.92 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ ...SPRING_BOUNCE, delay: 0.12 }}
-                    className="relative z-20 w-full max-w-none sm:max-w-[1000px] lg:max-w-[1140px] xl:max-w-[1280px] px-2 sm:px-4 mt-0 sm:mt-12 -mb-1 pointer-events-none select-none"
+                    style={{ y: teamY }}
+                    className="relative z-20 w-full max-w-none sm:max-w-[1000px] lg:max-w-[1140px] xl:max-w-[1280px] px-0 sm:px-4 mt-0 sm:mt-12 -mb-1 pointer-events-none select-none will-change-transform"
                 >
-                    <img
-                        src="/images/illustrations/hero-team.webp"
-                        alt="Ilustrasi Kartun Tim Mahasiswa CaLo"
-                        width="1279"
-                        height="713"
-                        fetchPriority="high"
-                        className="w-full h-auto max-h-[50svh] sm:max-h-[56svh] lg:max-h-[58svh] object-contain mx-auto block cartoon-float"
-                    />
+                    <motion.div
+                        initial={{ opacity: 0, y: 68, scale: 0.92 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{ ...SPRING_BOUNCE, delay: 0.12 }}
+                    >
+                        <img
+                            src="/images/illustrations/hero-team.webp"
+                            alt="Ilustrasi Kartun Tim Mahasiswa CaLo"
+                            width="1279"
+                            height="713"
+                            fetchPriority="high"
+                            className="w-full h-auto max-h-[50svh] sm:max-h-[56svh] lg:max-h-[58svh] object-contain mx-auto block cartoon-float"
+                        />
+                    </motion.div>
                 </motion.div>
             </div>
 
-            <div className="relative z-30 w-full bg-calo-purpleDark border-t-4 border-calo-lime pb-4 sm:pb-5 lg:pb-6 pt-3 sm:pt-4 px-4 sm:px-8 flex flex-col items-center">
+            <div className="relative z-30 w-full bg-calo-purpleDark border-t-4 border-calo-lime pb-[76px] md:pb-5 lg:pb-6 pt-3 sm:pt-4 px-4 sm:px-8 flex flex-col items-center">
                 <motion.div
                     initial={{ opacity: 0, y: 28 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -133,6 +153,6 @@ export default function HeroSection() {
                     </motion.div>
                 </div>
             </div>
-        </header>
+        </div>
     );
 }

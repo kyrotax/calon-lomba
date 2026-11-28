@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { usePage } from '@inertiajs/react';
-import { motion, useInView } from 'motion/react';
+import { motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
 import { SPRING_BOUNCE, SPRING_SNAPPY, VIEWPORT_ONCE } from '../../lib/motionPresets';
 
 const PASS_CARDS = [
@@ -39,7 +39,7 @@ const PASS_CARDS = [
     },
 ];
 
-function PartnerWalletPass() {
+function PartnerWalletPass({ cardScrollY }) {
     const walletRef = useRef(null);
     const isInView = useInView(walletRef, { once: true, amount: 0.25 });
 
@@ -50,23 +50,27 @@ function PartnerWalletPass() {
                 className="relative w-full h-[306px] sm:h-[352px]"
                 style={{ clipPath: 'inset(-40px -40px 2px -40px)' }}
             >
-                {/* 3 Kartu bertumpuk: dipicu serentak dari walletRef, naik berurutan dari depan ke belakang */}
-                {PASS_CARDS.map((card) => (
+                {/* 3 Kartu bertumpuk: fan-out scroll depth per kartu + masuk serentak */}
+                {PASS_CARDS.map((card, idx) => (
                     <motion.div
                         key={card.title}
                         style={{
                             top: `${card.offsetTop}px`,
                             zIndex: card.zIndex,
+                            y: cardScrollY?.[idx],
                         }}
-                        initial={{ y: 150, opacity: 0 }}
-                        animate={isInView ? { y: 0, opacity: 1 } : { y: 150, opacity: 0 }}
-                        whileHover={{ y: -10 }}
-                        transition={{
-                            y: { type: 'spring', stiffness: 260, damping: 24, delay: card.enterDelay },
-                            opacity: { duration: 0.22, delay: card.enterDelay },
-                        }}
-                        className={`absolute inset-x-2.5 sm:inset-x-5 h-[112px] sm:h-[126px] rounded-2xl border-2 px-3.5 sm:px-6 pt-3 sm:pt-3.5 pb-4 overflow-hidden cursor-default ${card.bgClass}`}
+                        className="absolute inset-x-2.5 sm:inset-x-5 h-[112px] sm:h-[126px] will-change-transform"
                     >
+                        <motion.div
+                            initial={{ y: 150, opacity: 0 }}
+                            animate={isInView ? { y: 0, opacity: 1 } : { y: 150, opacity: 0 }}
+                            whileHover={{ y: -10 }}
+                            transition={{
+                                y: { type: 'spring', stiffness: 260, damping: 24, delay: card.enterDelay },
+                                opacity: { duration: 0.22, delay: card.enterDelay },
+                            }}
+                            className={`relative h-full w-full rounded-2xl border-2 px-3.5 sm:px-6 pt-3 sm:pt-3.5 pb-4 overflow-hidden cursor-default ${card.bgClass}`}
+                        >
                         {/* Smooth Flashing Wave Sweep */}
                         <motion.div
                             aria-hidden="true"
@@ -89,6 +93,7 @@ function PartnerWalletPass() {
                                 {card.sub}
                             </span>
                         </div>
+                        </motion.div>
                     </motion.div>
                 ))}
 
@@ -123,22 +128,41 @@ function PartnerWalletPass() {
     );
 }
 
-export default function PartnerSection() {
+export default function PartnerSection({ embedded = false }) {
+    const sectionRef = useRef(null);
     const { auth } = usePage().props;
     const role = auth?.user?.role;
     const partnerHref = role === 'admin' ? '/admin/dashboard' : role === 'vendor' ? '/vendor/competitions' : '/vendor/register';
     const loginHref = role === 'admin' ? '/admin/dashboard' : role === 'vendor' ? '/vendor/competitions' : '/login';
 
+    const { scrollYProgress } = useScroll({
+        target: sectionRef,
+        offset: ['start end', 'end start'],
+    });
+    const smoothScroll = useSpring(scrollYProgress, { stiffness: 150, damping: 28, restDelta: 0.001 });
+    const leftColY = useTransform(smoothScroll, [0, 1], [28, -22]);
+    const rightColY = useTransform(smoothScroll, [0, 1], [-20, 22]);
+    const cardScrollY = [
+        useTransform(smoothScroll, [0, 1], [20, -18]),
+        useTransform(smoothScroll, [0, 1], [10, -8]),
+        useTransform(smoothScroll, [0, 1], [0, 6]),
+    ];
+
     return (
-        <section id="partner" className="w-full bg-calo-purpleDark py-14 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-14 xl:px-20 overflow-hidden">
+        <section
+            id={embedded ? undefined : 'partner'}
+            ref={sectionRef}
+            className="scroll-mt-20 w-full bg-calo-purpleDark py-14 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-14 xl:px-20 overflow-hidden"
+        >
             <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
                 {/* Kiri: Statement & Dual Action */}
                 <motion.div
+                    style={{ y: leftColY }}
                     initial={{ opacity: 0, y: 36 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={VIEWPORT_ONCE}
                     transition={SPRING_BOUNCE}
-                    className="lg:col-span-6"
+                    className="lg:col-span-6 will-change-transform"
                 >
                     <h2
                         className="font-display uppercase leading-[0.9] text-calo-lime"
@@ -177,9 +201,9 @@ export default function PartnerSection() {
                 </motion.div>
 
                 {/* Kanan: Partner Wallet Pass */}
-                <div className="lg:col-span-6">
-                    <PartnerWalletPass />
-                </div>
+                <motion.div style={{ y: rightColY }} className="lg:col-span-6 will-change-transform">
+                    <PartnerWalletPass cardScrollY={cardScrollY} />
+                </motion.div>
             </div>
         </section>
     );
