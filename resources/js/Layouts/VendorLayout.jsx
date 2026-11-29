@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, usePage, router } from '@inertiajs/react';
-import { Trophy, Building2, LogOut, Menu, X } from 'lucide-react';
+import { Trophy, Building2, Compass, LogOut, Menu, X } from 'lucide-react';
 
 export default function VendorLayout({ children, judul, subjudul }) {
     const { auth, flash } = usePage().props;
@@ -20,6 +20,12 @@ export default function VendorLayout({ children, judul, subjudul }) {
             href: '/vendor/profile',
             icon: Building2,
             aktif: urlSaatIni.startsWith('/vendor/profile'),
+        },
+        {
+            label: 'Katalog Lomba',
+            href: '/student',
+            icon: Compass,
+            aktif: urlSaatIni.startsWith('/student'),
         },
     ];
 
@@ -84,12 +90,6 @@ export default function VendorLayout({ children, judul, subjudul }) {
                 </nav>
 
                 <div className="border-t border-white/15 p-4">
-                    <div className="mb-3 rounded-xl bg-white/10 px-3 py-2.5">
-                        <div className="truncate text-xs font-bold text-white">
-                            {auth?.user?.organization_name || auth?.user?.name || 'Vendor'}
-                        </div>
-                        <div className="truncate text-[11px] text-white/70">{auth?.user?.email}</div>
-                    </div>
                     <button
                         type="button"
                         onClick={handleLogout}

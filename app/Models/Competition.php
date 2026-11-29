@@ -49,4 +49,9 @@ class Competition extends Model
     {
         return $this->hasMany(CompetitionRegistration::class);
     }
+
+    public function bookmarks(): HasMany
+    {
+        return $this->hasMany(CompetitionBookmark::class);
+    }
 }

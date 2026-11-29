@@ -2,9 +2,12 @@
 
 use App\Http\Controllers\Admin\CompetitionModerationController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\InformasiDosenController;
 use App\Http\Controllers\Admin\RegistrationMonitorController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\StudentRegisterController;
+use App\Http\Controllers\Student\PortalController as StudentPortalController;
 use App\Http\Controllers\Vendor\VendorCompetitionController;
 use App\Http\Controllers\Vendor\VendorOtpController;
 use App\Http\Controllers\Vendor\VendorProfileController;
@@ -16,9 +19,31 @@ Route::get('/', function () {
     return Inertia::render('Landing');
 })->name('landing');
 
+// Student Portal routes (guest preview + DB-backed catalog, lecturers, and auth bookmarks)
+Route::prefix('student')
+    ->name('student.')
+    ->group(function () {
+        Route::get('/', [StudentPortalController::class, 'index'])->name('catalog');
+        Route::get('/lomba/{id}', [StudentPortalController::class, 'detail'])
+            ->whereNumber('id')
+            ->name('detail');
+        Route::get('/tim', [StudentPortalController::class, 'team'])->name('team');
+        Route::get('/bookmark', [StudentPortalController::class, 'bookmark'])->name('bookmark');
+        Route::post('/bookmark/{competition}', [StudentPortalController::class, 'toggleBookmark'])
+            ->middleware('auth')
+            ->name('bookmark.toggle');
+        Route::get('/pesan', [StudentPortalController::class, 'pesan'])->name('pesan');
+        Route::get('/dosen', [StudentPortalController::class, 'dosen'])->name('dosen');
+        Route::get('/profil', [StudentPortalController::class, 'profile'])->name('profile');
+        Route::patch('/profil', [StudentPortalController::class, 'updateProfile'])
+            ->middleware(['auth', 'role:student'])
+            ->name('profile.update');
+    });
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+    Route::post('/register', [StudentRegisterController::class, 'store'])->name('register.store');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])
@@ -44,6 +69,11 @@ Route::middleware(['auth', 'role:admin'])
         Route::patch('/competitions/{competition}/restore', [CompetitionModerationController::class, 'restore'])->name('competitions.restore');
 
         Route::get('/registrations', [RegistrationMonitorController::class, 'index'])->name('registrations.index');
+
+        Route::get('/dosen', [InformasiDosenController::class, 'index'])->name('dosen.index');
+        Route::post('/dosen', [InformasiDosenController::class, 'store'])->name('dosen.store');
+        Route::put('/dosen/{informasiDosen}', [InformasiDosenController::class, 'update'])->name('dosen.update');
+        Route::delete('/dosen/{informasiDosen}', [InformasiDosenController::class, 'destroy'])->name('dosen.destroy');
     });
 
 Route::prefix('vendor')

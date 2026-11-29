@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { AnimatePresence, motion } from 'motion/react';
-import { SPRING_BOUNCE } from '../../lib/motionPresets';
 import AntigravityGrid from '../AntigravityGrid';
 import CaloLogo from '../CaloLogo';
 import AuthToast from './AuthToast';
+
+const SMOOTH_ENTER = { duration: 0.28, ease: [0.22, 1, 0.36, 1] };
+const VIEW_TRANSITION = { duration: 0.22, ease: [0.22, 1, 0.36, 1] };
 
 const ROLE_CONFIG = {
     student: {
@@ -16,13 +18,6 @@ const ROLE_CONFIG = {
         registerView: 'registerStudent',
         signUpLabel: 'Daftar Mahasiswa',
         promptText: 'Belum punya akun Mahasiswa?',
-    },
-    advisor: {
-        label: 'DOSEN PEMBIMBING',
-        desc: 'Atur slot konsultasi & setujui proposal tim',
-        placeholder: 'nama@dosen.ac.id',
-        route: '/advisor/dashboard',
-        canSignUp: false,
     },
     vendor: {
         label: 'VENDOR / PENYELENGGARA',
@@ -43,7 +38,7 @@ const ROLE_CONFIG = {
     },
 };
 
-const ROLE_ORDER = ['student', 'advisor', 'vendor', 'admin'];
+const ROLE_ORDER = ['student', 'vendor', 'admin'];
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^\+62\d{9,13}$/;
 
@@ -52,13 +47,6 @@ function RoleIcon({ role }) {
         return (
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m-5-3.5V19a5 5 0 0010 0v-2.5" />
-            </svg>
-        );
-    }
-    if (role === 'advisor') {
-        return (
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
         );
     }
@@ -137,6 +125,7 @@ export default function AuthPortal({
     const otpInputRefs = useRef([]);
 
     // Toast notification
+    const { flash } = usePage().props;
     const [toast, setToast] = useState(null);
     const toastTimerRef = useRef(null);
 
@@ -145,6 +134,14 @@ export default function AuthPortal({
         setToast({ message, variant });
         toastTimerRef.current = setTimeout(() => setToast(null), 4200);
     };
+
+    useEffect(() => {
+        if (flash?.success) {
+            showToast(flash.success, 'success');
+        } else if (flash?.error) {
+            showToast(flash.error, 'error');
+        }
+    }, [flash?.success, flash?.error]);
 
     const clearToast = () => {
         if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -250,7 +247,32 @@ export default function AuthPortal({
         }
 
         setStuErrors({});
-        showToast(`Akun Mahasiswa untuk ${name} (${nim}) berhasil didaftarkan! Mengarahkan ke /student/dashboard…`, 'success');
+        router.post(
+            '/register',
+            {
+                nama: name,
+                nim,
+                prodi: major,
+                email: email.toLowerCase(),
+                password: stuPassword,
+                password_confirmation: stuConfirmPassword,
+            },
+            {
+                preserveScroll: true,
+                onError: (errors) => {
+                    const mapped = {};
+                    if (errors.nama) mapped.name = errors.nama;
+                    if (errors.nim) mapped.nim = errors.nim;
+                    if (errors.prodi) mapped.major = errors.prodi;
+                    if (errors.email) mapped.email = errors.email;
+                    if (errors.password) mapped.password = errors.password;
+                    if (errors.password_confirmation) mapped.confirmPassword = errors.password_confirmation;
+                    setStuErrors(mapped);
+                    const firstErr = Object.values(errors)[0];
+                    if (firstErr) showToast(firstErr, 'error');
+                },
+            }
+        );
     };
 
     const handleVendorRegisterSubmit = (e) => {
@@ -416,21 +438,21 @@ export default function AuthPortal({
 
             <AuthToast toast={toast} onClose={clearToast} />
 
-            <main className="relative z-10 min-h-[100svh] w-full max-w-[1520px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-5 md:pt-8 pb-0 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-10 xl:gap-12 items-stretch">
+            <main className="relative z-10 min-h-[100svh] md:h-[100svh] md:overflow-hidden w-full max-w-[1520px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-5 md:pt-8 pb-0 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-10 xl:gap-12 items-stretch">
                 {/* LEFT COLUMN: Clean Brand Welcome */}
                 <motion.section
-                    initial={{ opacity: 0, y: 36 }}
+                    initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={SPRING_BOUNCE}
+                    transition={SMOOTH_ENTER}
                     className="md:col-span-6 flex flex-col justify-center pb-4 md:pb-10 lg:pb-12"
                 >
-                    <a
+                    <Link
                         href="/"
                         className="inline-flex items-center w-fit group mb-5 lg:mb-7 2xl:mb-9 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calo-lime"
                         aria-label="Kembali ke Beranda CaLo"
                     >
                         <CaloLogo className="h-11 sm:h-12 lg:h-14 xl:h-16 2xl:h-20 w-auto transition-transform duration-200 group-hover:scale-105" />
-                    </a>
+                    </Link>
 
                     <h1
                         className="font-display uppercase leading-[0.9] text-calo-lime drop-shadow-[6px_6px_0_#521BA6]"
@@ -454,22 +476,22 @@ export default function AuthPortal({
                 {/* RIGHT COLUMN: Bottom-Docked Sheet */}
                 <section className="md:col-span-6 flex justify-center md:justify-end items-end">
                     <motion.div
-                        initial={{ opacity: 0, y: 56 }}
+                        initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ ...SPRING_BOUNCE, delay: 0.08 }}
+                        transition={SMOOTH_ENTER}
                         className="w-full max-w-[440px] lg:max-w-[490px] xl:max-w-[530px] 2xl:max-w-[580px] md:h-[84svh] lg:h-[86svh] 2xl:h-[88svh] rounded-t-[32px] 2xl:rounded-t-[40px] rounded-b-none bg-calo-purpleDark border-2 border-b-0 border-calo-lime docked-sheet overflow-hidden flex flex-col"
                     >
-                        <div className="flex-1 overflow-y-auto px-5 sm:px-7 lg:px-8 xl:px-9 2xl:px-11 py-5 sm:py-6 lg:py-7 2xl:py-9 flex flex-col">
+                        <div className="flex-1 overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable] px-5 sm:px-7 lg:px-8 xl:px-9 2xl:px-11 py-5 sm:py-6 lg:py-7 2xl:py-9 flex flex-col">
                             <div className="my-auto w-full">
                                 <AnimatePresence mode="wait">
                             {/* VIEW 0: MASUK SEBAGAI (ROLE PICKER) */}
                             {view === 'rolePicker' && (
                                 <motion.div
                                     key="rolePicker"
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -12, transition: { duration: 0.14 } }}
-                                    transition={SPRING_BOUNCE}
+                                    exit={{ opacity: 0, y: -8, transition: { duration: 0.14 } }}
+                                    transition={VIEW_TRANSITION}
                                 >
                                     <div className="text-center mb-4 lg:mb-5 2xl:mb-6">
                                         <h2 className="font-display text-3xl sm:text-[2.35rem] xl:text-[2.65rem] 2xl:text-5xl uppercase tracking-wide text-calo-lime leading-none">
@@ -487,9 +509,6 @@ export default function AuthPortal({
                                                 <motion.button
                                                     key={roleKey}
                                                     type="button"
-                                                    initial={{ opacity: 0, y: 18 }}
-                                                    animate={{ opacity: 1, y: 0 }}
-                                                    transition={{ ...SPRING_BOUNCE, delay: 0.05 + idx * 0.04 }}
                                                     whileHover={{ x: -2, y: -2 }}
                                                     whileTap={{ scale: 0.98 }}
                                                     onClick={() => openLoginForRole(roleKey)}
@@ -561,10 +580,10 @@ export default function AuthPortal({
                             {view === 'login' && (
                                 <motion.div
                                     key="login"
-                                    initial={{ opacity: 0, y: 22 }}
+                                    initial={{ opacity: 0, y: 14 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -12, transition: { duration: 0.14 } }}
-                                    transition={SPRING_BOUNCE}
+                                    exit={{ opacity: 0, y: -10, transition: { duration: 0.14 } }}
+                                    transition={VIEW_TRANSITION}
                                 >
                                     <div className="flex items-center mb-5">
                                         <BackButton onClick={() => setView('rolePicker')} />
@@ -711,10 +730,10 @@ export default function AuthPortal({
                             {view === 'registerVendor' && (
                                 <motion.div
                                     key="registerVendor"
-                                    initial={{ opacity: 0, y: 22 }}
+                                    initial={{ opacity: 0, y: 14 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -12, transition: { duration: 0.14 } }}
-                                    transition={SPRING_BOUNCE}
+                                    exit={{ opacity: 0, y: -10, transition: { duration: 0.14 } }}
+                                    transition={VIEW_TRANSITION}
                                 >
                                     <div className="flex items-center mb-5">
                                         <BackButton onClick={() => setView('rolePicker')} />
@@ -942,10 +961,10 @@ export default function AuthPortal({
                             {view === 'registerStudent' && (
                                 <motion.div
                                     key="registerStudent"
-                                    initial={{ opacity: 0, y: 22 }}
+                                    initial={{ opacity: 0, y: 14 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -12, transition: { duration: 0.14 } }}
-                                    transition={SPRING_BOUNCE}
+                                    exit={{ opacity: 0, y: -10, transition: { duration: 0.14 } }}
+                                    transition={VIEW_TRANSITION}
                                 >
                                     <div className="flex items-center mb-5">
                                         <BackButton onClick={() => setView('rolePicker')} />
@@ -1134,10 +1153,10 @@ export default function AuthPortal({
                             {view === 'otp' && (
                                 <motion.div
                                     key="otp"
-                                    initial={{ opacity: 0, y: 22 }}
+                                    initial={{ opacity: 0, y: 14 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -12, transition: { duration: 0.14 } }}
-                                    transition={SPRING_BOUNCE}
+                                    exit={{ opacity: 0, y: -10, transition: { duration: 0.14 } }}
+                                    transition={VIEW_TRANSITION}
                                 >
                                     <div className="flex items-center mb-5">
                                         <BackButton onClick={() => setView('registerVendor')} />

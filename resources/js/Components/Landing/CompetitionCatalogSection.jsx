@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { usePage } from '@inertiajs/react';
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import { Link, usePage } from '@inertiajs/react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
 import { COMPETITIONS } from '../../data/mockLandingData';
 import { SPRING_BOUNCE, SPRING_SNAPPY, VIEWPORT_ONCE } from '../../lib/motionPresets';
 
@@ -12,6 +13,12 @@ const FAN_TRANSFORMS = [
     { rotate: 0, y: 0, x: 0 },
     { rotate: 9, y: 26, x: -10 },
 ];
+
+const MOBILE_SLIDE_VARIANTS = {
+    enter: (direction) => ({ opacity: 0, x: direction * 32 }),
+    center: { opacity: 1, x: 0 },
+    exit: (direction) => ({ opacity: 0, x: -direction * 32 }),
+};
 
 const MASCOTS = [
     {
@@ -52,7 +59,7 @@ const MASCOTS = [
     },
 ];
 
-function MascotBuddy({ mascot, mousePos }) {
+function MascotBuddy({ mascot, mousePos, scrollY }) {
     const ref = useRef(null);
 
     const targetEyeX = useMotionValue(0);
@@ -94,8 +101,8 @@ function MascotBuddy({ mascot, mousePos }) {
     return (
         <motion.div
             ref={ref}
-            className={`hidden lg:block absolute ${mascot.posClass} pointer-events-none select-none z-10`}
-            style={{ perspective: '650px' }}
+            className={`hidden lg:block absolute ${mascot.posClass} pointer-events-none select-none z-10 will-change-transform`}
+            style={{ perspective: '650px', y: scrollY }}
             initial={{ opacity: 0, scale: 0.6 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={VIEWPORT_ONCE}
@@ -202,17 +209,163 @@ function MascotBuddy({ mascot, mousePos }) {
     );
 }
 
+/** Shared front/back 3D faces for both mobile carousel and desktop fanned deck */
+function CompetitionCardFaces({ competition, isActive, isFlipped, detailHref }) {
+    const c = competition;
+
+    return (
+        <motion.div
+            animate={{ rotateY: isFlipped ? 180 : 0 }}
+            transition={{ type: 'spring', stiffness: 240, damping: 22 }}
+            style={{ transformStyle: 'preserve-3d' }}
+            className="relative w-full h-full"
+        >
+            {/* SISI DEPAN: Poster & Badge ala Nintendo Switch Card */}
+            <div
+                style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+                className={`absolute inset-0 w-full h-full rounded-[26px] sm:rounded-[30px] bg-calo-purpleDark border-2 overflow-hidden flex flex-col transition-shadow duration-200 ${
+                    isActive
+                        ? 'border-calo-lime shadow-[0_14px_34px_rgba(0,0,0,0.45),6px_6px_0_#B8F818]'
+                        : 'border-calo-lime/60 shadow-[0_10px_24px_rgba(0,0,0,0.35)]'
+                }`}
+            >
+                {/* Top Card Header */}
+                <div className="px-4 pt-4 pb-2.5 flex items-start justify-between gap-2 bg-gradient-to-b from-calo-purpleDark via-calo-purpleDark to-calo-purple/90">
+                    <div className="min-w-0">
+                        <span className="inline-block text-[10px] font-extrabold uppercase tracking-[0.14em] text-calo-lime/90">
+                            {c.category}
+                        </span>
+                        <h4 className="font-condensed font-extrabold text-lg sm:text-xl lg:text-2xl uppercase text-white leading-tight truncate">
+                            {c.org}
+                        </h4>
+                    </div>
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-calo-lime text-calo-purple font-extrabold text-[11px] tabular-nums flex-shrink-0 shadow-sm">
+                        <span>{c.daysLeft}h</span>
+                    </span>
+                </div>
+
+                {/* Poster Visual */}
+                <div className="relative flex-1 mx-3 mb-3 rounded-2xl overflow-hidden border border-calo-lime/50 bg-calo-purple">
+                    <img
+                        src={c.poster}
+                        alt={`Poster ${c.title}`}
+                        width="800"
+                        height="1000"
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-calo-purpleDark/95 via-calo-purpleDark/70 to-transparent flex items-center justify-between gap-2 min-w-0">
+                        <span className="flex-1 min-w-0 text-[11px] font-extrabold text-white truncate">
+                            {c.title}
+                        </span>
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-calo-lime flex-shrink-0">
+                            Info ↻
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            {/* SISI BELAKANG: Detail Informasi Lomba (strict containment, zero offside) */}
+            <div
+                style={{
+                    backfaceVisibility: 'hidden',
+                    WebkitBackfaceVisibility: 'hidden',
+                    transform: 'rotateY(180deg)',
+                }}
+                className="absolute inset-0 w-full h-full box-border rounded-[26px] sm:rounded-[30px] bg-calo-purpleDark border-2 border-calo-lime shadow-[0_14px_34px_rgba(0,0,0,0.45),-6px_6px_0_#B8F818] p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between overflow-hidden"
+            >
+                <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+                    {/* Top Bar Back */}
+                    <div className="flex items-center justify-between gap-1.5 mb-2.5 shrink-0">
+                        <div className="inline-flex items-center gap-1.5 pr-2.5 pl-1 py-0.5 rounded-full bg-calo-purple border border-calo-lime/70 min-w-0 max-w-[66%]">
+                            <span className="w-5 h-5 shrink-0 rounded-full bg-calo-lime text-calo-purple font-extrabold text-[10px] flex items-center justify-center">
+                                {c.orgCode}
+                            </span>
+                            <span className="text-[11px] font-bold text-white truncate">{c.org}</span>
+                        </div>
+
+                        <span className="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-calo-purple border border-calo-lime/60 text-[10px] font-extrabold uppercase tracking-wider text-calo-lime">
+                            ↻ Balik
+                        </span>
+                    </div>
+
+                    <span className="inline-block self-start px-2.5 py-0.5 rounded-full bg-calo-lime text-calo-purple text-[10px] font-extrabold uppercase tracking-[0.14em] mb-1.5 shrink-0">
+                        {c.category}
+                    </span>
+
+                    <h4 className="font-condensed font-extrabold text-base sm:text-lg lg:text-2xl uppercase text-calo-lime leading-[1.15] mb-2.5 line-clamp-2 shrink-0">
+                        {c.title}
+                    </h4>
+
+                    {/* Info List */}
+                    <div className="space-y-1.5 sm:space-y-2 text-[11px] sm:text-xs font-bold text-white shrink-0">
+                        <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-calo-purple border border-calo-lime/40 min-w-0">
+                            <span className="text-white/75 text-[10px] sm:text-[11px] uppercase tracking-wider shrink-0">Deadline</span>
+                            <span className="text-calo-lime tabular-nums text-right truncate min-w-0">
+                                {c.day} {c.month} {c.year} ({c.daysLeft} hari)
+                            </span>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-calo-purple border border-calo-lime/40 min-w-0">
+                            <span className="text-white/75 text-[10px] sm:text-[11px] uppercase tracking-wider shrink-0">Tim</span>
+                            <span className="text-right truncate min-w-0">
+                                {c.minMembers === c.maxMembers
+                                    ? `${c.maxMembers} Anggota`
+                                    : `${c.minMembers}–${c.maxMembers} Anggota`}
+                            </span>
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-calo-purple border border-calo-lime/40 min-w-0">
+                            <span className="text-white/75 text-[10px] sm:text-[11px] uppercase tracking-wider shrink-0">Penyelenggara</span>
+                            <span className="text-calo-lime text-right truncate min-w-0">
+                                Terverifikasi OTP
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <a
+                    href={detailHref}
+                    onClick={(e) => e.stopPropagation()}
+                    className="mt-2.5 shrink-0 block w-full text-center px-4 py-2 sm:py-2.5 lg:py-3 rounded-full bg-calo-lime hover:bg-white text-calo-purple font-condensed font-extrabold text-xs sm:text-sm lg:text-base uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                    Lihat Detail →
+                </a>
+            </div>
+        </motion.div>
+    );
+}
+
 export default function CompetitionCatalogSection() {
+    const catalogRef = useRef(null);
+    const touchStartXRef = useRef(null);
     const { auth } = usePage().props;
     const role = auth?.user?.role;
     const detailHref = role === 'admin' ? '/admin/dashboard' : role === 'vendor' ? '/vendor/competitions' : '/login';
 
+    const { scrollYProgress } = useScroll({
+        target: catalogRef,
+        offset: ['start end', 'end start'],
+    });
+    const smoothScroll = useSpring(scrollYProgress, { stiffness: 150, damping: 28, restDelta: 0.001 });
+    const mascotY = {
+        trophy: useTransform(smoothScroll, [0, 1], [46, -54]),
+        medal: useTransform(smoothScroll, [0, 1], [-28, 48]),
+        crown: useTransform(smoothScroll, [0, 1], [56, -44]),
+    };
+    const headerY = useTransform(smoothScroll, [0, 1], [22, -16]);
+    const deckY = useTransform(smoothScroll, [0, 1], [30, -18]);
+    const deckScale = useTransform(smoothScroll, [0, 0.5, 1], [0.96, 1.01, 0.98]);
+
     const [mousePos, setMousePos] = useState({ x: null, y: null });
     const [hoveredIndex, setHoveredIndex] = useState(null);
     const [selectedIndex, setSelectedIndex] = useState(1); // default kartu tengah aktif di mobile
+    const [slideDirection, setSlideDirection] = useState(1);
     const [flippedId, setFlippedId] = useState(null);
 
     const activeIndex = hoveredIndex !== null ? hoveredIndex : selectedIndex;
+    const activeMobileCompetition = CURATED_COMPETITIONS[selectedIndex];
+    const isMobileFlipped = flippedId === activeMobileCompetition.id;
 
     useEffect(() => {
         const handleMove = (e) => {
@@ -228,19 +381,48 @@ export default function CompetitionCatalogSection() {
         setFlippedId((prev) => (prev === id ? null : id));
     };
 
+    const goPrev = () => {
+        setSlideDirection(-1);
+        setSelectedIndex((prev) => (prev - 1 + CURATED_COMPETITIONS.length) % CURATED_COMPETITIONS.length);
+        setFlippedId(null);
+        setHoveredIndex(null);
+    };
+
+    const goNext = () => {
+        setSlideDirection(1);
+        setSelectedIndex((prev) => (prev + 1) % CURATED_COMPETITIONS.length);
+        setFlippedId(null);
+        setHoveredIndex(null);
+    };
+
+    const handleTouchStart = (e) => {
+        touchStartXRef.current = e.touches[0]?.clientX ?? null;
+    };
+
+    const handleTouchEnd = (e) => {
+        if (touchStartXRef.current === null) return;
+        const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+        const deltaX = endX - touchStartXRef.current;
+        touchStartXRef.current = null;
+        if (Math.abs(deltaX) < 40) return;
+        if (deltaX < 0) goNext();
+        else goPrev();
+    };
+
     return (
-        <div className="relative max-w-[1320px] mx-auto">
-            {/* 3 Karakter 3D Tactile asimetris yang matanya & tubuhnya mengikuti kursor */}
+        <div ref={catalogRef} className="relative max-w-[1320px] mx-auto">
+            {/* 3 Karakter 3D Tactile asimetris dengan scroll depth berbeda + cursor tracking */}
             {MASCOTS.map((m) => (
-                <MascotBuddy key={m.id} mascot={m} mousePos={mousePos} />
+                <MascotBuddy key={m.id} mascot={m} mousePos={mousePos} scrollY={mascotY[m.id]} />
             ))}
             {/* Header Terpusat (gaya deck showcase) */}
             <motion.div
+                style={{ y: headerY }}
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={SPRING_BOUNCE}
-                className="text-center mb-10 sm:mb-14 lg:mb-16"
+                className="text-center mb-10 sm:mb-14 lg:mb-16 will-change-transform"
             >
                 <h3
                     className="font-display uppercase tracking-wide text-calo-lime leading-[0.94]"
@@ -253,9 +435,70 @@ export default function CompetitionCatalogSection() {
                 </p>
             </motion.div>
 
-            {/* Fanned Card Deck */}
-            <div
-                className="relative flex items-end justify-center pt-2 pb-5 sm:pt-8 sm:pb-10 select-none overflow-x-clip"
+            {/* Mobile Single-Card Carousel dengan Panah Kiri/Kanan */}
+            <div className="sm:hidden relative flex items-center justify-center pt-4 pb-6 select-none">
+                <button
+                    type="button"
+                    onClick={goPrev}
+                    aria-label="Lomba sebelumnya"
+                    className="w-10 h-10 rounded-full bg-calo-purpleDark border-2 border-calo-lime text-calo-lime shadow-[3px_3px_0_#B8F818] active:translate-y-0.5 flex items-center justify-center shrink-0 z-30 transition-[transform,background-color,color] duration-150 hover:bg-calo-lime hover:text-calo-purple cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                    <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                </button>
+
+                <div
+                    className="w-[min(256px,calc(100%-96px))] h-[384px] mx-2 relative"
+                    style={{ perspective: '1200px' }}
+                    onTouchStart={handleTouchStart}
+                    onTouchEnd={handleTouchEnd}
+                >
+                    <AnimatePresence mode="wait" custom={slideDirection}>
+                        <motion.div
+                            key={activeMobileCompetition.id}
+                            custom={slideDirection}
+                            variants={MOBILE_SLIDE_VARIANTS}
+                            initial="enter"
+                            animate="center"
+                            exit="exit"
+                            transition={{ duration: 0.22, ease: 'easeOut' }}
+                            onClick={() => handleCardClick(selectedIndex, activeMobileCompetition.id)}
+                            role="button"
+                            tabIndex={0}
+                            aria-pressed={isMobileFlipped}
+                            aria-label={`${activeMobileCompetition.title} — klik untuk ${isMobileFlipped ? 'menutup' : 'melihat'} detail lomba`}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    handleCardClick(selectedIndex, activeMobileCompetition.id);
+                                }
+                            }}
+                            style={{ perspective: '1200px' }}
+                            className="w-full h-full cursor-pointer rounded-[26px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        >
+                            <CompetitionCardFaces
+                                competition={activeMobileCompetition}
+                                isActive
+                                isFlipped={isMobileFlipped}
+                                detailHref={detailHref}
+                            />
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
+
+                <button
+                    type="button"
+                    onClick={goNext}
+                    aria-label="Lomba berikutnya"
+                    className="w-10 h-10 rounded-full bg-calo-purpleDark border-2 border-calo-lime text-calo-lime shadow-[3px_3px_0_#B8F818] active:translate-y-0.5 flex items-center justify-center shrink-0 z-30 transition-[transform,background-color,color] duration-150 hover:bg-calo-lime hover:text-calo-purple cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                    <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                </button>
+            </div>
+
+            {/* Desktop / Tablet Fanned Card Deck */}
+            <motion.div
+                style={{ y: deckY, scale: deckScale }}
+                className="hidden sm:flex items-end justify-center pt-10 pb-12 select-none overflow-x-clip will-change-transform"
                 onMouseLeave={() => setHoveredIndex(null)}
             >
                 <div className="flex items-end justify-center w-full">
@@ -296,133 +539,19 @@ export default function CompetitionCatalogSection() {
                                         handleCardClick(index, c.id);
                                     }
                                 }}
-                                className="relative flex-shrink-0 w-[196px] sm:w-[270px] lg:w-[310px] xl:w-[330px] h-[290px] sm:h-[400px] lg:h-[450px] -mx-16 sm:-mx-6 lg:-mx-5 cursor-pointer focus-visible:outline-none"
+                                className="relative flex-shrink-0 w-[270px] lg:w-[310px] xl:w-[330px] h-[400px] lg:h-[450px] -mx-6 lg:-mx-5 cursor-pointer rounded-[26px] sm:rounded-[30px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                             >
-                                {/* 3D Flipper Container */}
-                                <motion.div
-                                    animate={{ rotateY: isFlipped ? 180 : 0 }}
-                                    transition={{ type: 'spring', stiffness: 240, damping: 22 }}
-                                    style={{ transformStyle: 'preserve-3d' }}
-                                    className="relative w-full h-full"
-                                >
-                                    {/* SISI DEPAN: Poster & Badge ala Nintendo Switch Card */}
-                                    <div
-                                        style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
-                                        className={`absolute inset-0 rounded-[26px] sm:rounded-[30px] bg-calo-purpleDark border-2 overflow-hidden flex flex-col transition-shadow duration-200 ${
-                                            isActive
-                                                ? 'border-calo-lime shadow-[0_14px_34px_rgba(0,0,0,0.45),6px_6px_0_#B8F818]'
-                                                : 'border-calo-lime/60 shadow-[0_10px_24px_rgba(0,0,0,0.35)]'
-                                        }`}
-                                    >
-                                        {/* Top Card Header */}
-                                        <div className="px-4 pt-4 pb-2.5 flex items-start justify-between gap-2 bg-gradient-to-b from-calo-purpleDark via-calo-purpleDark to-calo-purple/90">
-                                            <div className="min-w-0">
-                                                <span className="inline-block text-[10px] font-extrabold uppercase tracking-[0.14em] text-calo-lime/90">
-                                                    {c.category}
-                                                </span>
-                                                <h4 className="font-condensed font-extrabold text-lg sm:text-xl lg:text-2xl uppercase text-white leading-tight truncate">
-                                                    {c.org}
-                                                </h4>
-                                            </div>
-                                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-calo-lime text-calo-purple font-extrabold text-[11px] tabular-nums flex-shrink-0 shadow-sm">
-                                                <span>{c.daysLeft}h</span>
-                                            </span>
-                                        </div>
-
-                                        {/* Poster Visual */}
-                                        <div className="relative flex-1 mx-3 mb-3 rounded-2xl overflow-hidden border border-calo-lime/50 bg-calo-purple">
-                                            <img
-                                                src={c.poster}
-                                                alt={`Poster ${c.title}`}
-                                                width="800"
-                                                height="1000"
-                                                loading="lazy"
-                                                className="w-full h-full object-cover object-top"
-                                            />
-                                            <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-calo-purpleDark/95 via-calo-purpleDark/70 to-transparent flex items-center justify-between gap-2">
-                                                <span className="text-[11px] font-extrabold text-white truncate">
-                                                    {c.title}
-                                                </span>
-                                                <span className="text-[10px] font-extrabold uppercase tracking-wider text-calo-lime flex-shrink-0">
-                                                    Info ↻
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* SISI BELAKANG: Detail Informasi Lomba */}
-                                    <div
-                                        style={{
-                                            backfaceVisibility: 'hidden',
-                                            WebkitBackfaceVisibility: 'hidden',
-                                            transform: 'rotateY(180deg)',
-                                        }}
-                                        className="absolute inset-0 rounded-[26px] sm:rounded-[30px] bg-calo-purpleDark border-2 border-calo-lime shadow-[0_14px_34px_rgba(0,0,0,0.45),6px_6px_0_#B8F818] p-4 sm:p-5 lg:p-6 flex flex-col justify-between"
-                                    >
-                                        <div>
-                                            {/* Top Bar Back */}
-                                            <div className="flex items-center justify-between gap-2 mb-3">
-                                                <div className="inline-flex items-center gap-1.5 pr-2.5 pl-1 py-0.5 rounded-full bg-calo-purple border border-calo-lime/70">
-                                                    <span className="w-5 h-5 rounded-full bg-calo-lime text-calo-purple font-extrabold text-[10px] flex items-center justify-center">
-                                                        {c.orgCode}
-                                                    </span>
-                                                    <span className="text-[11px] font-bold text-white truncate max-w-[110px]">{c.org}</span>
-                                                </div>
-
-                                                <span className="px-2.5 py-1 rounded-full bg-calo-purple border border-calo-lime/60 text-[10px] font-extrabold uppercase tracking-wider text-calo-lime">
-                                                    ↻ Balik
-                                                </span>
-                                            </div>
-
-                                            <span className="inline-block px-2.5 py-0.5 rounded-full bg-calo-lime text-calo-purple text-[10px] font-extrabold uppercase tracking-[0.14em] mb-2">
-                                                {c.category}
-                                            </span>
-
-                                            <h4 className="font-condensed font-extrabold text-xl sm:text-2xl lg:text-[1.65rem] uppercase text-calo-lime leading-tight mb-3">
-                                                {c.title}
-                                            </h4>
-
-                                            {/* Info List */}
-                                            <div className="space-y-2 text-xs sm:text-sm font-bold text-white">
-                                                <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-calo-purple border border-calo-lime/40">
-                                                    <span className="text-white/75 text-[11px] uppercase tracking-wider">Deadline</span>
-                                                    <span className="text-calo-lime tabular-nums">
-                                                        {c.day} {c.month} {c.year} ({c.daysLeft} hari)
-                                                    </span>
-                                                </div>
-
-                                                <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-calo-purple border border-calo-lime/40">
-                                                    <span className="text-white/75 text-[11px] uppercase tracking-wider">Tim</span>
-                                                    <span>
-                                                        {c.minMembers === c.maxMembers
-                                                            ? `${c.maxMembers} Anggota`
-                                                            : `${c.minMembers}–${c.maxMembers} Anggota`}
-                                                    </span>
-                                                </div>
-
-                                                <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-calo-purple border border-calo-lime/40">
-                                                    <span className="text-white/75 text-[11px] uppercase tracking-wider">Penyelenggara</span>
-                                                    <span className="text-calo-lime">
-                                                        Terverifikasi OTP
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <a
-                                            href={detailHref}
-                                            onClick={(e) => e.stopPropagation()}
-                                            className="mt-3 block w-full text-center px-5 py-2.5 sm:py-3 rounded-full bg-calo-lime hover:bg-white text-calo-purple font-condensed font-extrabold text-xs sm:text-sm lg:text-base uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                                        >
-                                            Lihat Detail →
-                                        </a>
-                                    </div>
-                                </motion.div>
+                                <CompetitionCardFaces
+                                    competition={c}
+                                    isActive={isActive}
+                                    isFlipped={isFlipped}
+                                    detailHref={detailHref}
+                                />
                             </motion.div>
                         );
                     })}
                 </div>
-            </div>
+            </motion.div>
 
             {/* Quick Selector Dots untuk Mobile & Aksesibilitas */}
             <div className="flex items-center justify-center gap-2.5 mt-4">
@@ -433,11 +562,12 @@ export default function CompetitionCatalogSection() {
                             key={c.id}
                             type="button"
                             onClick={() => {
+                                setSlideDirection(index >= selectedIndex ? 1 : -1);
                                 setSelectedIndex(index);
                                 setFlippedId(null);
                             }}
                             aria-label={`Pilih ${c.title}`}
-                            className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                            className={`h-2.5 rounded-full transition-[width,background-color] duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                                 isCurrent
                                     ? 'w-8 bg-calo-lime'
                                     : 'w-2.5 bg-calo-lime/35 hover:bg-calo-lime/65'
@@ -445,6 +575,9 @@ export default function CompetitionCatalogSection() {
                         />
                     );
                 })}
+                <span className="sm:hidden ml-1 text-[11px] font-extrabold text-calo-lime/90 tabular-nums">
+                    {selectedIndex + 1} / {CURATED_COMPETITIONS.length}
+                </span>
             </div>
         </div>
     );

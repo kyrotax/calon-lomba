@@ -16,12 +16,17 @@ class StudentProfile extends Model
         'prodi',
         'fakultas',
         'angkatan',
+        'bio',
+        'skills',
+        'portfolio_links',
     ];
 
     protected function casts(): array
     {
         return [
             'angkatan' => 'integer',
+            'skills' => 'array',
+            'portfolio_links' => 'array',
         ];
     }
 

@@ -5,6 +5,8 @@ import {
     Users,
     Trophy,
     ClipboardList,
+    GraduationCap,
+    Compass,
     ArrowLeft,
     LogOut,
     Menu,
@@ -24,6 +26,8 @@ export default function AdminLayout({ judul, subjudul, aksiAtas, children }) {
         { nama: 'Kelola Akun', href: '/admin/users', ikon: Users, aktif: url.startsWith('/admin/users') },
         { nama: 'Kelola Lomba', href: '/admin/competitions', ikon: Trophy, aktif: url.startsWith('/admin/competitions') },
         { nama: 'Pantau Registrasi', href: '/admin/registrations', ikon: ClipboardList, aktif: url.startsWith('/admin/registrations') },
+        { nama: 'Informasi Dosen', href: '/admin/dosen', ikon: GraduationCap, aktif: url.startsWith('/admin/dosen') },
+        { nama: 'Katalog Lomba', href: '/student', ikon: Compass, aktif: url.startsWith('/student') },
     ];
 
     const SidebarContent = () => (

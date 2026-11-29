@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -36,6 +37,41 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user();
+        $vendorProfile = null;
+        $studentProfile = null;
+
+        if ($user && $user->role === 'vendor') {
+            $profile = $user->vendorProfile;
+            $vendorProfile = [
+                'name' => $user->name,
+                'email' => $user->email,
+                'is_verified' => !is_null($user->email_verified_at),
+                'organization_name' => $profile?->organization_name,
+                'organization_type' => $profile?->organization_type,
+                'description' => $profile?->description,
+                'website_url' => $profile?->website_url,
+                'contact_email' => $profile?->contact_email,
+                'contact_phone' => $profile?->contact_phone,
+                'logo_path' => $profile?->logo_path,
+                'logo_url' => $profile?->logo_path ? Storage::disk('public')->url($profile->logo_path) : null,
+                'is_profile_complete' => (bool) ($profile?->is_profile_complete ?? false),
+            ];
+        }
+
+        if ($user && $user->role === 'student') {
+            $profile = $user->studentProfile;
+            $studentProfile = [
+                'name' => $user->name,
+                'email' => $user->email,
+                'nim' => $profile?->nim,
+                'prodi' => $profile?->prodi,
+                'fakultas' => $profile?->fakultas,
+                'angkatan' => $profile?->angkatan,
+                'bio' => $profile?->bio ?? '',
+                'skills' => $profile?->skills ?? [],
+                'portfolio_links' => $profile?->portfolio_links ?? [],
+            ];
+        }
 
         return [
             ...parent::share($request),
@@ -46,6 +82,12 @@ class HandleInertiaRequests extends Middleware
                     'email' => $user->email,
                     'role' => $user->role,
                 ] : null,
+            ],
+            'vendorProfile' => $vendorProfile,
+            'studentProfile' => $studentProfile,
+            'flash' => [
+                'success' => fn () => $request->session()->get('success'),
+                'error' => fn () => $request->session()->get('error'),
             ],
         ];
     }

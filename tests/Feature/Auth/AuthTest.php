@@ -46,7 +46,7 @@ class AuthTest extends TestCase
         $this->post('/login', [
             'email' => $student->email,
             'kata_sandi' => 'password123',
-        ])->assertRedirect('/');
+        ])->assertRedirect('/student');
 
         $this->assertAuthenticatedAs($student);
     }
@@ -141,8 +141,15 @@ class AuthTest extends TestCase
 
         $this->actingAs($admin)
             ->post('/logout')
-            ->assertRedirect('/login');
+            ->assertRedirect('/login')
+            ->assertSessionHas('success', 'Berhasil keluar dari akun.');
 
         $this->assertGuest();
+
+        $this->get('/login')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('flash.success', 'Berhasil keluar dari akun.')
+            );
     }
 }

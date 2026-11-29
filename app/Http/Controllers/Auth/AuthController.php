@@ -72,6 +72,10 @@ class AuthController extends Controller
             return redirect()->intended('/vendor/competitions');
         }
 
+        if ($user->role === 'student') {
+            return redirect()->intended('/student');
+        }
+
         return redirect()->intended('/');
     }
 
@@ -82,6 +86,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/login');
+        return redirect('/login')->with('success', 'Berhasil keluar dari akun.');
     }
 }
