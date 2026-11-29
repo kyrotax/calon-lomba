@@ -39,9 +39,9 @@ function getPathForView(view, compId) {
 }
 
 function mapDbCompetition(c) {
-    const minSize = Number(c.min_team_size ?? 1);
-    const maxSize = Number(c.max_team_size ?? minSize);
-    const quota = minSize === maxSize ? `${minSize} orang` : `${minSize}–${maxSize} orang`;
+    const minSize = Number(c.min_team_size ?? c.min_anggota ?? 1);
+    const maxSize = Number(c.max_team_size ?? c.max_anggota ?? minSize);
+    const quota = minSize === maxSize ? `${minSize} Anggota` : `${minSize}–${maxSize} Anggota`;
     return {
         id: c.id,
         title: c.title,
@@ -54,6 +54,8 @@ function mapDbCompetition(c) {
         poster: c.poster_url || '/images/placeholder-poster.png',
         minTeamSize: minSize,
         maxTeamSize: maxSize,
+        minMembers: minSize,
+        maxMembers: maxSize,
         quota,
         requiresAdvisor: Boolean(c.requires_advisor),
         startAt: c.start_wib || '-',
