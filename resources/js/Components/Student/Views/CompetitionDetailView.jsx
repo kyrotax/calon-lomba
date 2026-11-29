@@ -1,4 +1,4 @@
-import { usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowLeft, Bookmark, Clock, ExternalLink, Users } from 'lucide-react';
 import { useStudentPortal } from '../../../hooks/useStudentPortal';
 import CompetitionMetaBar from '../Shared/CompetitionMetaBar';
@@ -38,11 +38,28 @@ export default function CompetitionDetailView() {
                 <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5 min-w-0">
-                            <span className="w-10 h-10 rounded-full bg-calo-purple text-calo-lime font-extrabold text-xs flex items-center justify-center flex-shrink-0">
-                                {comp.orgCode}
-                            </span>
+                            {comp.vendorId ? (
+                                <Link
+                                    href={`/student/vendor/${comp.vendorId}`}
+                                    className="inline-flex items-center gap-2.5 min-w-0 group cursor-pointer rounded-full pr-2.5 py-0.5 hover:bg-calo-purpleSoft/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calo-purple"
+                                    title={`Lihat profil ${comp.org}`}
+                                >
+                                    <span className="w-10 h-10 rounded-full bg-calo-purple text-calo-lime font-extrabold text-xs flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                                        {comp.orgCode}
+                                    </span>
+                                    <span className="font-extrabold text-xs text-[#1E1038] group-hover:text-calo-purple group-hover:underline truncate">
+                                        {comp.org}
+                                    </span>
+                                </Link>
+                            ) : (
+                                <>
+                                    <span className="w-10 h-10 rounded-full bg-calo-purple text-calo-lime font-extrabold text-xs flex items-center justify-center flex-shrink-0">
+                                        {comp.orgCode}
+                                    </span>
+                                    <span className="font-extrabold text-xs text-[#1E1038]">{comp.org}</span>
+                                </>
+                            )}
                             <div className="flex flex-wrap items-center gap-2 text-xs">
-                                <span className="font-extrabold text-[#1E1038]">{comp.org}</span>
                                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-calo-lime text-calo-purple font-extrabold text-[11px] tabular-nums">
                                     <Clock className="w-3 h-3" aria-hidden="true" />
                                     <span>{comp.daysLeft} hari lagi</span>

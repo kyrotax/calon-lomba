@@ -9,6 +9,7 @@ import ChatView from '../../Components/Student/Views/ChatView';
 import CompetitionDetailView from '../../Components/Student/Views/CompetitionDetailView';
 import LecturersView from '../../Components/Student/Views/LecturersView';
 import ProfileView from '../../Components/Student/Views/ProfileView';
+import VendorProfileView from '../../Components/Student/Views/VendorProfileView';
 import TeamsView from '../../Components/Student/Views/TeamsView';
 import CreateTeamModal from '../../Components/Student/Modals/CreateTeamModal';
 import DocPreviewModal from '../../Components/Student/Modals/DocPreviewModal';
@@ -23,13 +24,15 @@ import TeamDetailModal from '../../Components/Student/Modals/TeamDetailModal';
 
 const MODAL_Z_CLASSES = ['z-50', 'z-[60]', 'z-[70]'];
 
-function StudentPortalContent() {
+function StudentPortalContent({ publicVendorProfile = null }) {
     const { state } = useStudentPortal();
 
     const renderView = () => {
         switch (state.activeView) {
             case 'detail':
                 return <CompetitionDetailView />;
+            case 'vendorProfile':
+                return <VendorProfileView profile={publicVendorProfile} />;
             case 'team':
                 return <TeamsView />;
             case 'bookmark':
@@ -134,6 +137,7 @@ export default function Portal({
     competitions = [],
     lecturers = [],
     bookmarkedIds = [],
+    publicVendorProfile = null,
 }) {
     return (
         <>
@@ -145,7 +149,7 @@ export default function Portal({
                 lecturers={lecturers}
                 bookmarkedIds={bookmarkedIds}
             >
-                <StudentPortalContent />
+                <StudentPortalContent publicVendorProfile={publicVendorProfile} />
             </StudentPortalProvider>
         </>
     );
