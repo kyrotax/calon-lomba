@@ -27,9 +27,9 @@ export default function CatalogView() {
 
     return (
         <section className="max-w-[780px] mx-auto" aria-label="Beranda Katalog Lomba">
-            <div className="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-calo-purple/15">
-                <h1 className="text-sm font-extrabold text-calo-purple">Beranda Lomba</h1>
-                <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between gap-3 pb-2.5 mb-2 border-b border-calo-purple/15">
+                <h1 className="text-sm font-extrabold text-calo-purple tracking-tight">Beranda Lomba</h1>
+                <div className="flex items-center gap-1.5">
                     <label htmlFor="sortDeadline" className="text-xs font-bold text-[#1E1038]/60">
                         Urutkan:
                     </label>
@@ -38,7 +38,7 @@ export default function CatalogView() {
                         name="sort_deadline"
                         value={state.sortDeadline}
                         onChange={(e) => dispatch({ type: 'SET_FILTER', key: 'sortDeadline', value: e.target.value })}
-                        className="bg-white border-0 p-0 pr-1 text-xs font-extrabold text-calo-purple focus:outline-none focus-visible:ring-2 focus-visible:ring-calo-purple rounded cursor-pointer"
+                        className="bg-white border border-calo-purple/15 px-2 py-1 text-xs font-extrabold text-calo-purple focus:outline-none focus-visible:ring-2 focus-visible:ring-calo-purple rounded-lg cursor-pointer"
                     >
                         <option value="nearest">Deadline Terdekat</option>
                         <option value="farthest">Deadline Terlama</option>
@@ -55,9 +55,9 @@ export default function CatalogView() {
                     {filtered.map((p) => {
                         const regTeam = p.registeredTeam;
                         return (
-                            <div key={p.id} className="py-3">
-                                <article className="reddit-post p-3.5 sm:p-4">
-                                    <div className="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+                            <div key={p.id} className="py-2">
+                                <article className="reddit-post p-3 sm:p-3.5">
+                                    <div className="flex flex-wrap items-center justify-between gap-2.5 mb-2">
                                         <div className="flex items-center gap-2.5 min-w-0">
                                             <span className="w-8 h-8 rounded-full bg-calo-purple text-calo-lime font-extrabold text-xs flex items-center justify-center flex-shrink-0">
                                                 {p.orgCode}
@@ -96,11 +96,11 @@ export default function CatalogView() {
                                         )}
                                     </div>
 
-                                    <h2 className="mb-3">
+                                    <h2 className="mb-2">
                                         <button
                                             type="button"
                                             onClick={() => openDetail(p.id)}
-                                            className="text-left font-condensed font-extrabold text-2xl sm:text-[26px] uppercase text-[#1E1038] hover:text-calo-purple leading-snug cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calo-purple rounded"
+                                            className="text-left font-condensed font-extrabold text-lg sm:text-[21px] uppercase text-[#1E1038] hover:text-calo-purple leading-snug cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calo-purple rounded"
                                         >
                                             {p.title}
                                         </button>
@@ -110,15 +110,15 @@ export default function CatalogView() {
                                         type="button"
                                         onClick={() => openDetail(p.id)}
                                         aria-label={`Lihat detail ${p.title}`}
-                                        className="w-full rounded-2xl overflow-hidden mb-3 cursor-pointer bg-calo-purpleSoft/70 border border-calo-purple/10 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calo-purple"
+                                        className="w-full rounded-2xl overflow-hidden mb-2 cursor-pointer bg-calo-purpleSoft/70 border border-calo-purple/10 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-calo-purple"
                                     >
                                         <img
                                             src={p.poster}
                                             alt={`Poster ${p.title}`}
                                             width={750}
-                                            height={580}
+                                            height={360}
                                             loading="lazy"
-                                            className="max-w-full max-h-[540px] w-auto h-auto object-contain block mx-auto"
+                                            className="max-w-full max-h-[320px] sm:max-h-[360px] w-auto h-auto object-contain block mx-auto"
                                         />
                                     </button>
 
