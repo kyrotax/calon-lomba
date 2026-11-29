@@ -79,7 +79,7 @@ export default function Landing() {
                     id="tentang"
                     ref={tentangRef}
                     aria-label="Tim Kami"
-                    className="scroll-mt-20 relative z-20 w-full bg-calo-purple rounded-t-[28px] sm:rounded-t-[40px] border-t-4 border-calo-lime shadow-[0_-20px_50px_rgba(20,5,41,0.55)] overflow-hidden"
+                    className="scroll-mt-24 relative z-20 w-full bg-calo-purple rounded-t-[28px] sm:rounded-t-[40px] border-t-4 border-calo-lime shadow-[0_-20px_50px_rgba(20,5,41,0.55)] overflow-hidden"
                 >
                     <Team360Section />
                 </section>
@@ -94,7 +94,7 @@ export default function Landing() {
                     >
                         <motion.div
                             style={{ y: alurY }}
-                            className="w-full py-12 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-14 xl:px-20 2xl:px-24 will-change-transform"
+                            className="w-full py-10 sm:py-14 lg:py-12 xl:py-14 px-4 sm:px-8 lg:px-14 xl:px-20 2xl:px-24 will-change-transform"
                         >
                             <div className="w-full mx-auto">
                                 <FlowSection showEyebrow={false} />
@@ -110,11 +110,11 @@ export default function Landing() {
                         ref={lombaRef}
                         aria-label="Lomba Pilihan"
                         style={{ clipPath: lombaClip }}
-                        className="scroll-mt-20 relative w-full bg-calo-purple overflow-hidden will-change-[clip-path]"
+                        className="scroll-mt-24 relative w-full bg-calo-purple overflow-hidden will-change-[clip-path]"
                     >
                         <motion.div
                             style={{ scale: lombaScale }}
-                            className="w-full py-12 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-14 xl:px-20 2xl:px-24 will-change-transform origin-center"
+                            className="w-full py-10 sm:py-14 lg:py-12 xl:py-14 px-4 sm:px-8 lg:px-14 xl:px-20 2xl:px-24 will-change-transform origin-center"
                         >
                             <div className="w-full mx-auto">
                                 <CompetitionCatalogSection />
@@ -137,7 +137,7 @@ export default function Landing() {
                             opacity: partnerOpacity,
                             transformOrigin: 'center top',
                         }}
-                        className="scroll-mt-20 relative z-20 w-full bg-calo-purpleDark border-b-4 border-calo-lime shadow-[0_20px_50px_rgba(20,5,41,0.55)] overflow-hidden will-change-transform"
+                        className="scroll-mt-24 relative z-20 w-full bg-calo-purpleDark border-b-4 border-calo-lime shadow-[0_20px_50px_rgba(20,5,41,0.55)] overflow-hidden will-change-transform"
                     >
                         <PartnerSection embedded />
                     </motion.div>

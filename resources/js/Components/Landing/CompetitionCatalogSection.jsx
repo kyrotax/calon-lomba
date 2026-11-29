@@ -9,9 +9,9 @@ const CURATED_COMPETITIONS = COMPETITIONS.slice(0, 3);
 
 // Susunan kipas (fanned deck) untuk 3 kartu
 const FAN_TRANSFORMS = [
-    { rotate: -9, y: 26, x: 10 },
+    { rotate: -9, y: 18, x: 10 },
     { rotate: 0, y: 0, x: 0 },
-    { rotate: 9, y: 26, x: -10 },
+    { rotate: 9, y: 18, x: -10 },
 ];
 
 const MOBILE_SLIDE_VARIANTS = {
@@ -24,7 +24,7 @@ const MASCOTS = [
     {
         id: 'trophy',
         shape: 'trophy',
-        posClass: 'left-8 xl:left-24 top-6',
+        posClass: 'left-8 xl:left-24 top-4',
         size: 96,
         fill: '#B8F818',
         shade: '#8BC90A',
@@ -36,7 +36,7 @@ const MASCOTS = [
     {
         id: 'medal',
         shape: 'medal',
-        posClass: 'left-2 xl:left-10 bottom-20',
+        posClass: 'left-2 xl:left-10 bottom-12',
         size: 96,
         fill: '#521BA6',
         shade: '#380E7A',
@@ -422,15 +422,15 @@ export default function CompetitionCatalogSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={SPRING_BOUNCE}
-                className="text-center mb-10 sm:mb-14 lg:mb-16 will-change-transform"
+                className="text-center mb-4 sm:mb-6 lg:mb-6 will-change-transform"
             >
                 <h3
                     className="font-display uppercase tracking-wide text-calo-lime leading-[0.94]"
-                    style={{ fontSize: 'clamp(2.25rem, 4.6vw, 4.75rem)' }}
+                    style={{ fontSize: 'clamp(2.1rem, 3.8vw, 4.25rem)' }}
                 >
                     LOMBA PILIHAN
                 </h3>
-                <p className="text-xs sm:text-sm lg:text-base font-bold text-white/90 mt-2.5 max-w-md mx-auto">
+                <p className="text-xs sm:text-sm lg:text-base font-bold text-white/90 mt-1.5 max-w-md mx-auto">
                     Arahkan kursor ke kartu, lalu klik untuk melihat jadwal tutup dan jumlah anggota tim.
                 </p>
             </motion.div>
@@ -498,7 +498,7 @@ export default function CompetitionCatalogSection() {
             {/* Desktop / Tablet Fanned Card Deck */}
             <motion.div
                 style={{ y: deckY, scale: deckScale }}
-                className="hidden sm:flex items-end justify-center pt-10 pb-12 select-none overflow-x-clip will-change-transform"
+                className="hidden sm:flex items-end justify-center pt-6 pb-8 select-none overflow-x-clip will-change-transform"
                 onMouseLeave={() => setHoveredIndex(null)}
             >
                 <div className="flex items-end justify-center w-full">
@@ -539,7 +539,7 @@ export default function CompetitionCatalogSection() {
                                         handleCardClick(index, c.id);
                                     }
                                 }}
-                                className="relative flex-shrink-0 w-[270px] lg:w-[310px] xl:w-[330px] h-[400px] lg:h-[450px] -mx-6 lg:-mx-5 cursor-pointer rounded-[26px] sm:rounded-[30px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                className="relative flex-shrink-0 w-[240px] lg:w-[260px] xl:w-[275px] h-[340px] lg:h-[360px] xl:h-[375px] -mx-6 lg:-mx-5 cursor-pointer rounded-[26px] sm:rounded-[30px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                             >
                                 <CompetitionCardFaces
                                     competition={c}
@@ -554,7 +554,7 @@ export default function CompetitionCatalogSection() {
             </motion.div>
 
             {/* Quick Selector Dots untuk Mobile & Aksesibilitas */}
-            <div className="flex items-center justify-center gap-2.5 mt-4">
+            <div className="flex items-center justify-center gap-2.5 mt-2">
                 {CURATED_COMPETITIONS.map((c, index) => {
                     const isCurrent = activeIndex === index;
                     return (

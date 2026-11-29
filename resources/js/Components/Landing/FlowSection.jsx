@@ -103,7 +103,7 @@ export default function FlowSection({ showEyebrow = true }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VIEWPORT_ONCE}
                 transition={SPRING_BOUNCE}
-                className="mb-6 sm:mb-10 xl:mb-14"
+                className="mb-5 sm:mb-8 xl:mb-8"
             >
                 {showEyebrow && (
                     <div className="text-[11px] sm:text-xs lg:text-sm xl:text-base font-extrabold uppercase tracking-[0.22em] text-white mb-1.5 sm:mb-2">
@@ -112,14 +112,14 @@ export default function FlowSection({ showEyebrow = true }) {
                 )}
                 <h2
                     className="font-display uppercase leading-[0.94] text-calo-lime"
-                    style={{ fontSize: 'clamp(2.1rem, 4.6vw, 5.5rem)' }}
+                    style={{ fontSize: 'clamp(2rem, 3.8vw, 4.25rem)' }}
                 >
                     ALUR DI CALO
                 </h2>
             </motion.div>
 
             {/* Dedicated 5-track grid on md+ so proportional 4:3 curved arrows sit cleanly between columns */}
-            <div className="pb-5 sm:pb-10 xl:pb-12 grid grid-cols-1 md:grid-cols-[1fr_minmax(84px,130px)_1fr_minmax(84px,130px)_1fr] lg:grid-cols-[1fr_minmax(110px,170px)_1fr_minmax(110px,170px)_1fr] gap-5 sm:gap-10 md:gap-2 items-center">
+            <div className="pb-4 sm:pb-6 xl:pb-6 grid grid-cols-1 md:grid-cols-[1fr_minmax(84px,130px)_1fr_minmax(84px,130px)_1fr] lg:grid-cols-[1fr_minmax(110px,170px)_1fr_minmax(110px,170px)_1fr] gap-5 sm:gap-10 md:gap-2 items-center">
                 {FLOW_STEPS.map((step, index) => {
                     const isActive = activeStep === step.id;
                     const isMiddle = step.id === '2';
@@ -157,7 +157,7 @@ export default function FlowSection({ showEyebrow = true }) {
                                 >
                                     {!isMiddle ? (
                                         <>
-                                            <div className="w-full max-w-[240px] sm:max-w-[260px] md:max-w-none lg:max-w-[380px] xl:max-w-[440px] mb-2.5 sm:mb-4 transition-transform duration-300 group-hover:-translate-y-1.5">
+                                            <div className="w-full max-w-[230px] sm:max-w-[250px] md:max-w-none lg:max-w-[270px] xl:max-w-[300px] mb-2 sm:mb-3 transition-transform duration-300 group-hover:-translate-y-1.5">
                                                 <img
                                                     src={step.image}
                                                     alt={step.imageAlt}
@@ -169,7 +169,7 @@ export default function FlowSection({ showEyebrow = true }) {
                                                 />
                                             </div>
                                             <span
-                                                className={`w-14 h-14 sm:w-20 sm:h-20 xl:w-24 xl:h-24 2xl:w-28 2xl:h-28 rounded-2xl sm:rounded-3xl flex items-center justify-center font-display text-2xl sm:text-4xl xl:text-5xl border-4 shadow-[0_6px_0_#521BA6] transition-[transform,background-color,color,border-color] duration-200 ${
+                                                className={`w-14 h-14 sm:w-16 sm:h-16 xl:w-20 xl:h-20 rounded-2xl sm:rounded-3xl flex items-center justify-center font-display text-2xl sm:text-3xl xl:text-4xl border-4 shadow-[0_6px_0_#521BA6] transition-[transform,background-color,color,border-color] duration-200 ${
                                                     isActive
                                                         ? 'bg-calo-lime text-calo-purple border-calo-purpleDark scale-110'
                                                         : 'bg-calo-purpleDark text-calo-lime border-calo-lime'
@@ -177,15 +177,15 @@ export default function FlowSection({ showEyebrow = true }) {
                                             >
                                                 {step.num}
                                             </span>
-                                            <div className="mt-2 sm:mt-3 xl:mt-4 font-display text-xl sm:text-3xl xl:text-4xl 2xl:text-5xl uppercase tracking-wide text-calo-lime">
+                                            <div className="mt-2 sm:mt-2.5 xl:mt-3 font-display text-xl sm:text-2xl xl:text-3xl uppercase tracking-wide text-calo-lime">
                                                 {step.title}
                                             </div>
                                         </>
                                     ) : (
                                         <>
-                                            <div className="flex flex-col items-center mb-0 mt-2.5 sm:mt-4 md:mt-0 md:mb-4">
+                                            <div className="flex flex-col items-center mb-0 mt-2 sm:mt-3 md:mt-0 md:mb-3">
                                                 <span
-                                                    className={`w-14 h-14 sm:w-20 sm:h-20 xl:w-24 xl:h-24 2xl:w-28 2xl:h-28 rounded-2xl sm:rounded-3xl flex items-center justify-center font-display text-2xl sm:text-4xl xl:text-5xl border-4 shadow-[0_6px_0_#521BA6] transition-[transform,background-color,color,border-color] duration-200 ${
+                                                    className={`w-14 h-14 sm:w-16 sm:h-16 xl:w-20 xl:h-20 rounded-2xl sm:rounded-3xl flex items-center justify-center font-display text-2xl sm:text-3xl xl:text-4xl border-4 shadow-[0_6px_0_#521BA6] transition-[transform,background-color,color,border-color] duration-200 ${
                                                         isActive
                                                             ? 'bg-calo-lime text-calo-purple border-calo-purpleDark scale-110'
                                                             : 'bg-calo-purpleDark text-calo-lime border-calo-lime'
@@ -193,11 +193,11 @@ export default function FlowSection({ showEyebrow = true }) {
                                                 >
                                                     {step.num}
                                                 </span>
-                                                <div className="mt-2 sm:mt-3 xl:mt-4 font-display text-xl sm:text-3xl xl:text-4xl 2xl:text-5xl uppercase tracking-wide text-calo-lime">
+                                                <div className="mt-2 sm:mt-2.5 xl:mt-3 font-display text-xl sm:text-2xl xl:text-3xl uppercase tracking-wide text-calo-lime">
                                                     {step.title}
                                                 </div>
                                             </div>
-                                            <div className="w-full max-w-[245px] sm:max-w-[270px] md:max-w-none lg:max-w-[390px] xl:max-w-[450px] transition-transform duration-300 group-hover:-translate-y-1.5">
+                                            <div className="w-full max-w-[235px] sm:max-w-[255px] md:max-w-none lg:max-w-[275px] xl:max-w-[305px] transition-transform duration-300 group-hover:-translate-y-1.5">
                                                 <img
                                                     src={step.image}
                                                     alt={step.imageAlt}
@@ -226,7 +226,7 @@ export default function FlowSection({ showEyebrow = true }) {
                 <a
                     href={currentInfo.href}
                     aria-label={`${currentInfo.title} — ${currentInfo.cta}`}
-                    className="group block px-4 py-3 sm:px-6 sm:py-4 lg:px-8 lg:py-5 xl:px-10 xl:py-6 rounded-2xl bg-calo-purpleDark hover:bg-calo-purpleDark/85 border-2 border-calo-lime motion-card-lime overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="group block px-4 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 xl:px-8 xl:py-4 rounded-2xl bg-calo-purpleDark hover:bg-calo-purpleDark/85 border-2 border-calo-lime motion-card-lime overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                     <AnimatePresence mode="wait">
                         <motion.div

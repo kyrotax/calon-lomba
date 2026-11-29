@@ -154,7 +154,7 @@ export default function PartnerSection({ embedded = false }) {
         <section
             id={embedded ? undefined : 'partner'}
             ref={sectionRef}
-            className="scroll-mt-20 w-full bg-calo-purpleDark py-14 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-14 xl:px-20 overflow-hidden"
+            className="scroll-mt-24 w-full bg-calo-purpleDark py-14 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-14 xl:px-20 overflow-hidden"
         >
             <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
                 {/* Kiri: Statement & Dual Action */}
