@@ -27,6 +27,9 @@ Route::prefix('student')
         Route::get('/lomba/{id}', [StudentPortalController::class, 'detail'])
             ->whereNumber('id')
             ->name('detail');
+        Route::get('/vendor/{user}', [StudentPortalController::class, 'vendorProfile'])
+            ->whereNumber('user')
+            ->name('vendor.profile');
         Route::get('/tim', [StudentPortalController::class, 'team'])->name('team');
         Route::get('/bookmark', [StudentPortalController::class, 'bookmark'])->name('bookmark');
         Route::post('/bookmark/{competition}', [StudentPortalController::class, 'toggleBookmark'])

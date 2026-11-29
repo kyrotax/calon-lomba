@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Competition;
 use App\Models\CompetitionBookmark;
 use App\Models\InformasiDosen;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -23,6 +24,52 @@ class PortalController extends Controller
     public function detail(Request $request, int $id): Response
     {
         return $this->renderPortal($request, 'detail', $id);
+    }
+
+    public function vendorProfile(Request $request, User $user): Response
+    {
+        if ($user->role !== 'vendor' || ! $user->vendorProfile) {
+            abort(404);
+        }
+
+        $user->load('vendorProfile');
+
+        $activeCompetitions = Competition::query()
+            ->where('user_id', $user->id)
+            ->where('status', 'published')
+            ->where('deadline_at', '>=', now())
+            ->orderBy('deadline_at')
+            ->get()
+            ->map(function (Competition $comp) {
+                $posterUrl = null;
+                if ($comp->poster_path) {
+                    $posterUrl = Str::startsWith($comp->poster_path, ['http://', 'https://', '/'])
+                        ? $comp->poster_path
+                        : Storage::url($comp->poster_path);
+                }
+
+                return [
+                    'id' => $comp->id,
+                    'title' => $comp->title,
+                    'category' => $comp->category,
+                    'poster_url' => $posterUrl,
+                    'min_team_size' => $comp->min_team_size,
+                    'max_team_size' => $comp->max_team_size,
+                    'deadline_wib' => $comp->deadline_at
+                        ? $comp->deadline_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i') . ' WIB'
+                        : null,
+                    'days_left' => max(0, (int) now()->startOfDay()->diffInDays($comp->deadline_at->copy()->startOfDay(), false)),
+                ];
+            })
+            ->values()
+            ->all();
+
+        $publicVendorProfile = array_merge(
+            $this->formatVendorProfile($user) ?? [],
+            ['competitions' => $activeCompetitions]
+        );
+
+        return $this->renderPortal($request, 'vendorProfile', null, $publicVendorProfile);
     }
 
     public function team(Request $request): Response
@@ -100,8 +147,12 @@ class PortalController extends Controller
         return back();
     }
 
-    private function renderPortal(Request $request, string $initialView, ?int $initialCompId = null): Response
-    {
+    private function renderPortal(
+        Request $request,
+        string $initialView,
+        ?int $initialCompId = null,
+        ?array $publicVendorProfile = null
+    ): Response {
         $user = $request->user();
 
         $bookmarkedIds = $user
@@ -162,6 +213,8 @@ class PortalController extends Controller
                     'deadline_wib' => $comp->deadline_at ? $deadlineWib : null,
                     'days_left' => $daysLeft,
                     'is_bookmarked' => in_array($comp->id, $bookmarkedIds, true),
+                    'vendor_id' => $comp->user_id,
+                    'vendor_profile' => $this->formatVendorProfile($comp->vendor),
                 ];
             })
             ->values();
@@ -209,6 +262,34 @@ class PortalController extends Controller
             'competitions' => $competitions,
             'lecturers' => $lecturers,
             'bookmarkedIds' => $bookmarkedIds,
+            'publicVendorProfile' => $publicVendorProfile,
         ]);
+    }
+
+    private function formatVendorProfile(?User $vendor): ?array
+    {
+        $profile = $vendor?->vendorProfile;
+        if (! $vendor || ! $profile) {
+            return null;
+        }
+
+        $logoUrl = null;
+        if ($profile->logo_path) {
+            $logoUrl = Str::startsWith($profile->logo_path, ['http://', 'https://', '/'])
+                ? $profile->logo_path
+                : Storage::url($profile->logo_path);
+        }
+
+        return [
+            'user_id' => $vendor->id,
+            'organization_name' => $profile->organization_name,
+            'organization_type' => $profile->organization_type,
+            'description' => $profile->description,
+            'website_url' => $profile->website_url,
+            'contact_email' => $profile->contact_email,
+            'contact_phone' => $profile->contact_phone,
+            'logo_url' => $logoUrl,
+            'is_verified' => (bool) $vendor->otp_verified_at,
+        ];
     }
 }

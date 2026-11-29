@@ -23,5 +23,6 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call(CompetitionCatalogSeeder::class);
+        $this->call(InformasiDosenSeeder::class);
     }
 }

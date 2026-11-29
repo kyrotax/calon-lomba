@@ -30,6 +30,11 @@ const VIEW_TO_PATH = {
 
 function getPathForView(view, compId) {
     if (view === 'detail' && compId) return `/student/lomba/${compId}`;
+    if (view === 'vendorProfile') {
+        return typeof window !== 'undefined' && window.location.pathname.startsWith('/student/vendor/')
+            ? window.location.pathname
+            : '/student';
+    }
     return VIEW_TO_PATH[view] || '/student';
 }
 
@@ -56,6 +61,8 @@ function mapDbCompetition(c) {
         deadline: c.deadline_wib || '-',
         daysLeft: Number(c.days_left ?? 0),
         isBookmarked: Boolean(c.is_bookmarked),
+        vendorId: c.vendor_id ?? c.vendor_profile?.user_id ?? null,
+        vendorProfile: c.vendor_profile ?? null,
     };
 }
 
