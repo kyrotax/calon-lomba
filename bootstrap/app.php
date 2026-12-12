@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Middleware\EnsureUserHasRole;
+use App\Http\Middleware\EnsureVendorOtpVerified;
+use App\Http\Middleware\EnsureVendorProfileComplete;
 use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -13,13 +16,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
         $middleware->web(append: [
             HandleInertiaRequests::class,
         ]);
         $middleware->alias([
-            'role' => \App\Http\Middleware\EnsureUserHasRole::class,
-            'vendor.otp' => \App\Http\Middleware\EnsureVendorOtpVerified::class,
-            'vendor.profile' => \App\Http\Middleware\EnsureVendorProfileComplete::class,
+            'role' => EnsureUserHasRole::class,
+            'vendor.otp' => EnsureVendorOtpVerified::class,
+            'vendor.profile' => EnsureVendorProfileComplete::class,
         ]);
         $middleware->redirectUsersTo(function (Request $request) {
             return match ($request->user()?->role) {
