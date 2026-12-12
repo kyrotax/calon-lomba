@@ -48,7 +48,7 @@ COPY . .
 
 # Install PHP & JS dependencies and build Vite assets
 RUN composer install --no-dev --optimize-autoloader --no-interaction \
-    && npm ci --ignore-scripts \
+    && npm install --ignore-scripts --no-audit --no-fund \
     && npm run build \
     && rm -rf node_modules
 
